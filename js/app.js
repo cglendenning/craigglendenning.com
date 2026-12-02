@@ -133,9 +133,6 @@ function renderProfileCards(list) {
             ${creditHtml}
           </div>
           <div class="mentor-content">
-            <div class="entry-meta">
-              <span class="entry-tag">${esc(person.tag)}</span>
-            </div>
             <h3 class="mentor-name">${esc(person.name)}</h3>
             <p class="mentor-role">${esc(person.role)}</p>
             <p class="mentor-bio">${esc(person.body)}</p>
@@ -161,9 +158,6 @@ function renderSectionBody(section) {
       .map(
         (item) => `
       <article class="entry-card">
-        <div class="entry-meta">
-          ${item.tag ? `<span class="entry-tag">${esc(item.tag)}</span>` : ""}
-        </div>
         <h3 class="entry-title">${esc(item.title)}</h3>
         ${item.subtitle ? `<p class="entry-subtitle">${esc(item.subtitle)}</p>` : ""}
         <p class="entry-body">${esc(item.body)}</p>
@@ -193,9 +187,6 @@ function renderSectionBody(section) {
           </figure>
 
           <article class="essay-panel" style="margin-bottom: 0;">
-            <div class="entry-meta" style="margin-bottom: 12px;">
-              <span class="entry-tag">${esc(exp.tag)}</span>
-            </div>
             <h3 class="essay-headline">${esc(exp.title)}</h3>
             <div class="essay-body">
               ${expParagraphs}
@@ -260,9 +251,6 @@ function renderSectionBody(section) {
           </figure>
 
           <article class="essay-panel" style="margin-bottom: 0;">
-            <div class="entry-meta" style="margin-bottom: 12px;">
-              <span class="entry-tag">Home Setup</span>
-            </div>
             <h3 class="essay-headline">${esc(station.title)}</h3>
             <div class="essay-body">
               <p>${esc(station.caption)}</p>
@@ -276,9 +264,6 @@ function renderSectionBody(section) {
       .map(
         (item) => `
       <article class="entry-card">
-        <div class="entry-meta">
-          ${item.tag ? `<span class="entry-tag">${esc(item.tag)}</span>` : ""}
-        </div>
         <h3 class="entry-title">${esc(item.title)}</h3>
         ${item.subtitle ? `<p class="entry-subtitle">${esc(item.subtitle)}</p>` : ""}
         <p class="entry-body">${esc(item.body)}</p>
@@ -295,10 +280,7 @@ function renderSectionBody(section) {
             heading
               ? `
             <div class="section-heading-row" style="margin-bottom: 20px;">
-              <div>
-                <p class="topic-kicker">${esc(heading.kicker)}</p>
-                <h3 class="section-heading">${esc(heading.title)}</h3>
-              </div>
+              <h3 class="section-heading">${esc(heading.title)}</h3>
               <p class="topic-desc">${esc(heading.subtitle)}</p>
             </div>
           `
@@ -329,9 +311,6 @@ function renderSectionBody(section) {
         </figure>
 
         <article class="essay-panel" style="margin-bottom: 0;">
-          <div class="entry-meta" style="margin-bottom: 12px;">
-            <span class="entry-tag">${esc(mainBlock.tag)}</span>
-          </div>
           <h3 class="essay-headline">${esc(mainBlock.title)}</h3>
           <div class="essay-body">
             ${mainParagraphs}
@@ -425,9 +404,6 @@ function renderSectionBody(section) {
         </figure>
 
         <article class="essay-panel" style="margin-bottom: 0;">
-          <div class="entry-meta" style="margin-bottom: 12px;">
-            <span class="entry-tag">${esc(fm.tag)}</span>
-          </div>
           <h3 class="essay-headline">${esc(fm.title)}</h3>
           <div class="essay-body">
             ${paragraphsHtml}
@@ -447,10 +423,6 @@ function renderSectionBody(section) {
         .map(
           (item) => `
         <article class="entry-card">
-          <div class="entry-meta">
-            ${item.tag ? `<span class="entry-tag">${esc(item.tag)}</span>` : ""}
-            ${item.num ? `<span class="entry-num">${esc(item.num)}</span>` : ""}
-          </div>
           <h3 class="entry-title">${esc(item.title)}</h3>
           ${item.subtitle ? `<p class="entry-subtitle">${esc(item.subtitle)}</p>` : ""}
           <p class="entry-body">${esc(item.body)}</p>
@@ -462,8 +434,15 @@ function renderSectionBody(section) {
   `;
 }
 
+const PILLAR_KANJI = {
+  mind: "心",
+  body: "体",
+  spirit: "気",
+};
+
 function renderPillar(pillarId, activeSectionId) {
   const pillar = PILLARS[pillarId];
+  const kanji = PILLAR_KANJI[pillarId] || "";
 
   const subnav = `
     <div class="subnav" role="tablist" aria-label="${esc(pillar.title)} sections">
@@ -492,12 +471,7 @@ function renderPillar(pillarId, activeSectionId) {
       (section) => `
       <section class="topic-section" id="section-${section.id}">
         <div class="topic-header">
-          <div>
-            <p class="topic-kicker">${esc(pillar.title)} &middot; 0${
-              pillar.sections.findIndex((s) => s.id === section.id) + 1
-            }</p>
-            <h2 class="topic-title">${esc(section.title)}</h2>
-          </div>
+          <h2 class="topic-title">${esc(section.title)}</h2>
           <p class="topic-desc">${esc(section.description)}</p>
         </div>
         ${renderProvenanceBadge(section.authoredBy)}
@@ -510,6 +484,7 @@ function renderPillar(pillarId, activeSectionId) {
   return `
     <div class="view-enter">
       <header class="pillar-header">
+        ${kanji ? `<span class="pillar-kanji" aria-hidden="true">${kanji}</span>` : ""}
         <h1 class="pillar-title">${esc(pillar.title)}</h1>
         <p class="pillar-intro">${esc(pillar.intro)}</p>
         ${subnav}
