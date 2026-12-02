@@ -30,7 +30,7 @@ export const SITE = {
   heroSummary: [
     {
       label: "Mind",
-      text: "Here you'll find the Mentors who have deeply shaped my perspective across psychology, awakening, courage, metabolic science, consciousness, and entrepreneurship; the Mental Models I return to for clear reasoning; my view on Technology — where AI turns our native language into the highest layer of abstraction for building; and my INFJ Myers-Briggs personality profile, including an honest look at its dark side.",
+      text: "Here you'll find the Mentors who have deeply shaped my perspective across psychology, awakening, courage, metabolic science, consciousness, and entrepreneurship; the Mental Models I return to for clear reasoning; my view on Technology — where AI turns our native language into the highest layer of abstraction for building; my INFJ Myers-Briggs personality profile and its dark side; and personal Interests like specialty coffee.",
     },
     {
       label: "Body",
@@ -39,10 +39,6 @@ export const SITE = {
     {
       label: "Spirit",
       text: "Beneath intellect and physical strength is stillness and meaning. Here I gather reflections from my SKY practice, the nuanced power of words in Synonyms, enduring ideas in Philosophy, and the Music that fuels focus, energy, and reflection.",
-    },
-    {
-      label: "Interests",
-      text: "The craft, rituals, and everyday passions I enjoy — starting with Coffee, from a longtime subscription to SEY Coffee roasters in Brooklyn to a dialed-in Kalita Wave pour-over ritual.",
     },
   ],
 };
@@ -424,6 +420,54 @@ export const PILLARS = {
           },
         ],
       },
+      {
+        id: "interests",
+        title: "Interests",
+        layout: "coffee",
+        authoredBy: "ai",
+        description:
+          "Specialty coffee, a multi-year SEY Coffee subscription from Brooklyn, and a clean, repeatable pour-over ritual.",
+        featurePhoto: {
+          slug: "coffee-santa-fe",
+          initials: "SF",
+          path: "assets/coffee-santa-fe.jpg",
+          caption:
+            "A funny moment caught right next to a really good coffee shop in Santa Fe, New Mexico.",
+        },
+        stationPhoto: {
+          slug: "coffee-station",
+          initials: "RIG",
+          path: "assets/coffee-station.jpg",
+          title: "The Home Coffee Station",
+          caption:
+            "My home coffee station — such a beautiful gesture from Mercedes Glendenning to have this installed when our kitchen was remodeled.",
+        },
+        roaster: {
+          tag: "Coffee · Longtime Subscription",
+          title: "SEY Coffee — Brooklyn, NY",
+          paragraphs: [
+            "I've held a subscription to SEY Coffee roasters in Brooklyn for many years. Their approach to clean, vibrant, light-roasted single-origin coffees consistently highlights clarity, sweetness, and terroir without roast bitterness.",
+            "Every morning cup is a small ritual of precision and presence — dialing in water temperature, grind, and pour rate to let great beans shine.",
+          ],
+        },
+        rig: [
+          {
+            label: "Kettle & Temp",
+            value: "202°F (Sea Level)",
+            detail: "Electric gooseneck kettle",
+          },
+          {
+            label: "Dripper",
+            value: "Kalita Wave",
+            detail: "Flat-bottom pour-over",
+          },
+          {
+            label: "Brew Ratio",
+            value: "1 : 16",
+            detail: "Coffee to water",
+          },
+        ],
+      },
     ],
   },
 
@@ -772,66 +816,6 @@ export const PILLARS = {
       },
     ],
   },
-
-  interests: {
-    id: "interests",
-    index: "04",
-    title: "Interests",
-    summary:
-      "The craft, hobbies, and daily rituals I geek out on — beginning with specialty coffee and pour-over brewing.",
-    intro:
-      "Everyday crafts, favorite discoveries, and rituals worth dialing in.",
-    sections: [
-      {
-        id: "coffee",
-        title: "Coffee",
-        layout: "coffee",
-        authoredBy: "ai",
-        description:
-          "Light-roast specialty coffee, a multi-year SEY subscription, and a clean, repeatable pour-over ritual.",
-        featurePhoto: {
-          slug: "coffee-santa-fe",
-          initials: "SF",
-          path: "assets/coffee-santa-fe.jpg",
-          caption:
-            "A funny moment caught right next to a really good coffee shop in Santa Fe, New Mexico.",
-        },
-        stationPhoto: {
-          slug: "coffee-station",
-          initials: "RIG",
-          path: "assets/coffee-station.jpg",
-          title: "The Home Coffee Station",
-          caption:
-            "My home coffee station — such a beautiful gesture from Mercedes Glendenning to have this installed when our kitchen was remodeled.",
-        },
-        roaster: {
-          tag: "Longtime Subscription",
-          title: "SEY Coffee — Brooklyn, NY",
-          paragraphs: [
-            "I've held a subscription to SEY Coffee roasters in Brooklyn for many years. Their approach to clean, vibrant, light-roasted single-origin coffees consistently highlights clarity, sweetness, and terroir without roast bitterness.",
-            "Every morning cup is a small ritual of precision and presence — dialing in water temperature, grind, and pour rate to let great beans shine.",
-          ],
-        },
-        rig: [
-          {
-            label: "Kettle & Temp",
-            value: "202°F (Sea Level)",
-            detail: "Electric gooseneck kettle",
-          },
-          {
-            label: "Dripper",
-            value: "Kalita Wave",
-            detail: "Flat-bottom pour-over",
-          },
-          {
-            label: "Brew Ratio",
-            value: "1 : 16",
-            detail: "Coffee to water",
-          },
-        ],
-      },
-    ],
-  },
 };
 
-export const PILLAR_ORDER = ["mind", "body", "spirit", "interests"];
+export const PILLAR_ORDER = ["mind", "body", "spirit"];
