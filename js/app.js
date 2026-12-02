@@ -2,10 +2,43 @@ import { AUTHORSHIP, SITE, PILLARS, PILLAR_ORDER } from "../data/content.js";
 
 const appEl = document.getElementById("app");
 const footerYear = document.getElementById("footerYear");
+const lightboxEl = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxCaption = document.getElementById("lightboxCaption");
+const lightboxClose = document.getElementById("lightboxClose");
 
 if (footerYear) {
   footerYear.textContent = new Date().getFullYear();
 }
+
+function openLightbox(src, caption = "") {
+  if (!lightboxEl || !lightboxImg) return;
+  lightboxImg.src = src;
+  lightboxImg.alt = caption;
+  if (lightboxCaption) {
+    lightboxCaption.textContent = caption;
+    lightboxCaption.hidden = !caption;
+  }
+  lightboxEl.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+  if (!lightboxEl || !lightboxImg) return;
+  lightboxEl.hidden = true;
+  lightboxImg.src = "";
+  document.body.style.overflow = "";
+}
+
+lightboxClose?.addEventListener("click", closeLightbox);
+lightboxEl?.addEventListener("click", (e) => {
+  if (e.target === lightboxEl) closeLightbox();
+});
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && lightboxEl && !lightboxEl.hidden) {
+    closeLightbox();
+  }
+});
 
 /* ==========================================================================
    Hash Routing (#home, #mind, #mind/mentors, #body/crossfit, #spirit/sky)
@@ -534,6 +567,19 @@ function bindImageFallbacks() {
       img.replaceWith(placeholder);
     });
   });
+
+  document
+    .querySelectorAll(".portrait-img, .feature-photo-img, .mentor-photo")
+    .forEach((img) => {
+      img.addEventListener("click", () => {
+        if (!img.complete || img.naturalWidth === 0) return;
+        const caption =
+          img.closest("figure")?.querySelector("figcaption")?.textContent?.trim() ||
+          img.alt ||
+          "";
+        openLightbox(img.currentSrc || img.src, caption);
+      });
+    });
 }
 
 function render() {

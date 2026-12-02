@@ -295,7 +295,7 @@ export const PILLARS = {
             tag: "Ethical Marketing",
             name: "Tad Hargrave",
             role: "Founder of Marketing for Hippies",
-            body: "Tad Hargrave showed me that marketing does not need to feel gross or manipulative. When your goal is simply to stay curious and ask an honest question — are we actually a fit? — marketing becomes a grounded, respectful conversation built on truth rather than pressure.",
+            body: "Tad Hargrave showed me that marketing does not need to feel gross or manipulative. When your goal is simply to stay curious and ask an honest question — are we actually a fit? — it creates a completely different frame of thinking than \"I need to close the sale,\" turning marketing into a grounded, respectful conversation built on truth rather than pressure.",
           },
         ],
       },
