@@ -287,6 +287,16 @@ export const PILLARS = {
             role: "Founder of CrossFit",
             body: "One of the things that was so profound to me about Greg Glassman is that he actually defined fitness — and then brought the whole experience of becoming fitter onto a scientific platform. By making work capacity observable, measurable, and repeatable across broad time and modal domains, he turned training into a rigorous, lifelong discipline.",
           },
+          {
+            slug: "tad-hargrave",
+            initials: "TH",
+            photo: "assets/mentors/tad-hargrave.jpg",
+            credit: null,
+            tag: "Ethical Marketing",
+            name: "Tad Hargrave",
+            role: "Founder of Marketing for Hippies",
+            body: "Tad Hargrave showed me that marketing does not need to feel gross or manipulative. When your goal is simply to stay curious and ask an honest question — are we actually a fit? — marketing becomes a grounded, respectful conversation built on truth rather than pressure.",
+          },
         ],
       },
       {
