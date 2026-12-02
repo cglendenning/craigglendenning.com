@@ -438,8 +438,97 @@ function renderSectionBody(section) {
       `;
     }
 
+    const extraCardsHtml = (section.items || [])
+      .map(
+        (item) => `
+      <article class="entry-card">
+        <div class="entry-meta">
+          ${item.tag ? `<span class="entry-tag">${esc(item.tag)}</span>` : ""}
+        </div>
+        <h3 class="entry-title">${esc(item.title)}</h3>
+        ${item.subtitle ? `<p class="entry-subtitle">${esc(item.subtitle)}</p>` : ""}
+        <p class="entry-body">${esc(item.body)}</p>
+      </article>
+    `
+      )
+      .join("");
+
+    function renderArtistGroup(list, heading) {
+      if (!list?.length) return "";
+      const cards = list
+        .map((artist) => {
+          const cachedPreview = localStorage.getItem(
+            MENTOR_PHOTO_PREFIX + artist.slug
+          );
+          const imgSrc = cachedPreview || artist.photo;
+          const isExternal = artist.credit?.url?.startsWith("http");
+          const creditHtml =
+            !cachedPreview && artist.credit
+              ? isExternal
+                ? `<p class="mentor-credit"><a href="${esc(artist.credit.url)}" target="_blank" rel="noopener noreferrer">${esc(artist.credit.license)}</a></p>`
+                : `<p class="mentor-credit">${esc(artist.credit.license)}</p>`
+              : "";
+          return `
+          <article class="mentor-card" data-mentor="${esc(artist.slug)}">
+            <div class="mentor-photo-col">
+              <div class="mentor-photo-wrap">
+                <img
+                  src="${esc(imgSrc)}"
+                  alt="${esc(artist.name)}"
+                  class="mentor-photo"
+                  data-initials="${esc(artist.initials)}"
+                />
+                <button
+                  type="button"
+                  class="mentor-photo-btn"
+                  data-upload-mentor="${esc(artist.slug)}"
+                  title="Preview a photo for ${esc(artist.name)}"
+                >Photo</button>
+              </div>
+              ${creditHtml}
+            </div>
+            <div class="mentor-content">
+              <div class="entry-meta">
+                <span class="entry-tag">${esc(artist.tag)}</span>
+              </div>
+              <h3 class="mentor-name">${esc(artist.name)}</h3>
+              <p class="mentor-role">${esc(artist.role)}</p>
+              <p class="mentor-bio">${esc(artist.body)}</p>
+            </div>
+          </article>
+        `;
+        })
+        .join("");
+
+      return `
+        <div style="margin-top: 32px;">
+          ${
+            heading
+              ? `
+            <div class="section-heading-row" style="margin-bottom: 20px;">
+              <div>
+                <p class="topic-kicker">${esc(heading.kicker)}</p>
+                <h3 class="section-heading">${esc(heading.title)}</h3>
+              </div>
+              <p class="topic-desc">${esc(heading.subtitle)}</p>
+            </div>
+          `
+              : ""
+          }
+          <div class="mentors-list">
+            ${cards}
+          </div>
+        </div>
+      `;
+    }
+
+    const artistsHtml =
+      renderArtistGroup(section.artists, section.artistsHeading) +
+      renderArtistGroup(section.moreArtists, section.moreArtistsHeading);
+
     return `
-      <div class="feature-split">
+      ${artistsHtml}
+      <div class="feature-split" style="${artistsHtml ? "margin-top: 32px;" : ""}">
         <figure class="feature-photo-card">
           <div class="feature-photo-frame" data-feature-frame="${esc(photo.slug)}">
             <img
@@ -473,6 +562,7 @@ function renderSectionBody(section) {
         </article>
       </div>
       ${stationHtml}
+      ${extraCardsHtml ? `<div class="cards-grid" style="margin-top: 24px;">${extraCardsHtml}</div>` : ""}
     `;
   }
 
