@@ -277,8 +277,12 @@ export const PILLARS = {
         description:
           "Reusable frameworks for thinking clearly under uncertainty, aligning behavior with goals, and spotting leverage.",
         featuredModel: {
-          tag: "Mental Model · 01",
           title: "Emotions Are an Output, Not an Input",
+          diagram: {
+            path: "assets/emotions-output.jpg",
+            initials: "EM",
+            caption: "Hand-drawn sketch: Behavior is the ONLY input to success that matters.",
+          },
           book: {
             kicker: "Companion Book",
             title: "The 7 Habits of Highly Effective People",
@@ -432,7 +436,13 @@ export const PILLARS = {
           initials: "SF",
           path: "assets/coffee-santa-fe.jpg",
           caption:
-            "A funny moment caught right next to a really good coffee shop in Santa Fe, New Mexico.",
+            "Taken right next to a really good coffee shop in Santa Fe, New Mexico.",
+        },
+        funnyPhoto: {
+          slug: "coffee-brew-now",
+          initials: "NOW",
+          path: "assets/coffee-brew-now.jpg",
+          caption: "Found this hilarious — BREW NOW.",
         },
         stationPhoto: {
           slug: "coffee-station",

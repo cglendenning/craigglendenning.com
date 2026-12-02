@@ -233,11 +233,28 @@ function renderSectionBody(section) {
       )
       .join("");
 
+    const funny = section.funnyPhoto;
+    const funnyHtml = funny
+      ? `
+        <figure class="feature-photo-card" style="margin-top: 24px;">
+          <div class="feature-photo-frame">
+            <img
+              src="${esc(funny.path)}"
+              alt="${esc(funny.caption)}"
+              class="feature-photo-img"
+              data-fallback-initials="${esc(funny.initials || "IMG")}"
+            />
+          </div>
+          <figcaption class="feature-photo-caption">${esc(funny.caption)}</figcaption>
+        </figure>
+      `
+      : "";
+
     const station = section.stationPhoto;
     let stationHtml = "";
     if (station) {
       stationHtml = `
-        <div class="feature-split" style="margin-top: 24px;">
+        <div class="photo-gallery-two">
           <figure class="feature-photo-card">
             <div class="feature-photo-frame">
               <img
@@ -249,13 +266,7 @@ function renderSectionBody(section) {
             </div>
             <figcaption class="feature-photo-caption">${esc(station.caption)}</figcaption>
           </figure>
-
-          <article class="essay-panel" style="margin-bottom: 0;">
-            <h3 class="essay-headline">${esc(station.title)}</h3>
-            <div class="essay-body">
-              <p>${esc(station.caption)}</p>
-            </div>
-          </article>
+          ${funny ? funnyHtml.replace('style="margin-top: 24px;"', "") : ""}
         </div>
       `;
     }
@@ -386,6 +397,22 @@ function renderSectionBody(section) {
       )
       .join("");
 
+    const diagramHtml = fm.diagram
+      ? `
+        <figure class="feature-photo-card" style="margin-top: 24px;">
+          <div class="feature-photo-frame">
+            <img
+              src="${esc(fm.diagram.path)}"
+              alt="${esc(fm.diagram.caption)}"
+              class="feature-photo-img"
+              data-fallback-initials="${esc(fm.diagram.initials || "EM")}"
+            />
+          </div>
+          <figcaption class="feature-photo-caption">${esc(fm.diagram.caption)}</figcaption>
+        </figure>
+      `
+      : "";
+
     featuredModelHtml = `
       <div class="feature-split" style="margin-bottom: 24px;">
         <figure class="book-cover-card">
@@ -403,15 +430,18 @@ function renderSectionBody(section) {
           <figcaption class="feature-photo-caption" style="text-align: center;">${esc(book.caption)}</figcaption>
         </figure>
 
-        <article class="essay-panel" style="margin-bottom: 0;">
-          <h3 class="essay-headline">${esc(fm.title)}</h3>
-          <div class="essay-body">
-            ${paragraphsHtml}
-          </div>
-          <div class="rig-specs">
-            ${highlightsHtml}
-          </div>
-        </article>
+        <div>
+          <article class="essay-panel" style="margin-bottom: 0;">
+            <h3 class="essay-headline">${esc(fm.title)}</h3>
+            <div class="essay-body">
+              ${paragraphsHtml}
+            </div>
+            <div class="rig-specs">
+              ${highlightsHtml}
+            </div>
+          </article>
+          ${diagramHtml}
+        </div>
       </div>
     `;
   }
@@ -434,15 +464,8 @@ function renderSectionBody(section) {
   `;
 }
 
-const PILLAR_KANJI = {
-  mind: "心",
-  body: "体",
-  spirit: "気",
-};
-
 function renderPillar(pillarId, activeSectionId) {
   const pillar = PILLARS[pillarId];
-  const kanji = PILLAR_KANJI[pillarId] || "";
 
   const subnav = `
     <div class="subnav" role="tablist" aria-label="${esc(pillar.title)} sections">
@@ -484,7 +507,6 @@ function renderPillar(pillarId, activeSectionId) {
   return `
     <div class="view-enter">
       <header class="pillar-header">
-        ${kanji ? `<span class="pillar-kanji" aria-hidden="true">${kanji}</span>` : ""}
         <h1 class="pillar-title">${esc(pillar.title)}</h1>
         <p class="pillar-intro">${esc(pillar.intro)}</p>
         ${subnav}
