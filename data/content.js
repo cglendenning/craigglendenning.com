@@ -634,22 +634,43 @@ export const PILLARS = {
       {
         id: "sky",
         title: "SKY",
-        layout: "two-col",
+        layout: "profile",
         authoredBy: "ai",
         description:
-          "Notes, reflections, and daily practice centered on SKY.",
-        items: [
+          "Sudarshan Kriya Yoga, the Art of Living Foundation, and using breathwork to quiet the thought factory.",
+        featurePhoto: {
+          slug: "sky-la-dome",
+          initials: "SKY",
+          path: "assets/sky-la-dome.jpg",
+          caption:
+            "The iconic dome of the Art of Living Center in Los Angeles (CC BY-SA 4.0, Wikimedia Commons).",
+        },
+        overview: {
+          title: "Sudarshan Kriya Yoga & Quieting the Thought Factory",
+          paragraphs: [
+            "SKY — Sudarshan Kriya Yoga, taught through the Art of Living Foundation — is a rhythmic breathwork practice that demonstrates just how directly physiology shapes consciousness.",
+            "Trying to force a racing mind to stop thinking with more thinking rarely works. By deliberately placing yourself into a grounded biological context through breathwork, it becomes remarkably easy to shut off the thought factory — opening a quiet space where awareness can simply become aware of itself.",
+          ],
+          link: {
+            label: "Explore the Art of Living Foundation",
+            url: "https://www.artofliving.org/",
+          },
+        },
+        highlights: [
           {
-            tag: "Practice",
-            title: "Daily Rhythm & Stillness",
-            subtitle: "SKY notes",
-            body: "A dedicated space for your SKY practice — reflections, breathwork insights, and what stillness brings into everyday life.",
+            label: "Practice",
+            value: "Sudarshan Kriya Yoga",
+            detail: "Art of Living Foundation",
           },
           {
-            tag: "Integration",
-            title: "Bringing Calm into Action",
-            subtitle: "Off the mat",
-            body: "Capture takeaways from courses, retreats, or moments where the practice changed how you responded to the day.",
+            label: "Pathway",
+            value: "Biological Context",
+            detail: "Breath quiets the thought factory",
+          },
+          {
+            label: "State",
+            value: "Pure Awareness",
+            detail: "Awareness aware of itself",
           },
         ],
       },
