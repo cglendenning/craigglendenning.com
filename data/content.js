@@ -369,6 +369,37 @@ export const PILLARS = {
               },
             ],
           },
+          {
+            id: "six-spaces",
+            title: "The Six Spaces",
+            teaser: "Physical, psychological, relational, biological, financial, and temporal — what generates space vs. what consumes it.",
+            paragraphs: [
+              "A thriving life depends on intentionally cultivating margin across six distinct spaces: Physical, Psychological, Relational, Biological, Financial, and Temporal.",
+              "Every habit, commitment, and environment either generates space or consumes space across these six domains. Mapping out what creates breathing room versus what drains it makes it far easier to design a life of clarity, resilience, and freedom.",
+            ],
+            highlights: [
+              {
+                label: "Body & World",
+                value: "Physical · Biological",
+                detail: "Environment, energy & health margin",
+              },
+              {
+                label: "Mind & People",
+                value: "Psychological · Relational",
+                detail: "Mental clarity & healthy connection",
+              },
+              {
+                label: "Resources",
+                value: "Financial · Temporal",
+                detail: "Money & time margin",
+              },
+            ],
+            image: {
+              path: "assets/six-spaces.jpg",
+              initials: "6S",
+              caption: "The Six Spaces — what generates space and what consumes space.",
+            },
+          },
         ],
       },
       {
