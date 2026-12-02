@@ -276,12 +276,7 @@ export const PILLARS = {
             slug: "greg-glassman",
             initials: "GG",
             photo: "assets/mentors/greg-glassman.jpg",
-            photoPosition: "49% 38%",
-            credit: {
-              license: "CC BY-NC-ND 2.0",
-              artist: "Flickr",
-              url: "https://www.flickr.com/photos/31919728@N03/3294682251",
-            },
+            credit: null,
             tag: "Science of Fitness",
             name: "Greg Glassman",
             role: "Founder of CrossFit",
