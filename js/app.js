@@ -177,6 +177,95 @@ function renderSectionBody(section) {
     return renderProfileCards(section.items);
   }
 
+  if (section.layout === "accordion" && section.rows) {
+    return `
+      <div class="model-rows">
+        ${section.rows
+          .map((row) => {
+            const paragraphsHtml = (row.paragraphs || [])
+              .map((p) => `<p>${esc(p)}</p>`)
+              .join("");
+            const highlightsHtml = (row.highlights || [])
+              .map(
+                (h) => `
+              <div class="rig-spec">
+                <span class="rig-spec-label">${esc(h.label)}</span>
+                <span class="rig-spec-value">${esc(h.value)}</span>
+                <span class="rig-spec-detail">${esc(h.detail)}</span>
+              </div>
+            `
+              )
+              .join("");
+            const linksHtml = row.links?.length
+              ? `
+              <div class="resource-links-row">
+                ${row.links
+                  .map(
+                    (lnk) =>
+                      `<a href="${esc(lnk.url)}" target="_blank" rel="noopener noreferrer" class="resource-link">${esc(lnk.label)} <span aria-hidden="true">&#8599;</span></a>`
+                  )
+                  .join("")}
+              </div>
+            `
+              : "";
+
+            const textPanel = `
+              <article class="essay-panel">
+                <div class="essay-body">
+                  ${paragraphsHtml}
+                </div>
+                ${linksHtml}
+                ${
+                  highlightsHtml
+                    ? `<div class="rig-specs">${highlightsHtml}</div>`
+                    : ""
+                }
+              </article>
+            `;
+
+            const bodyInner = row.image
+              ? `
+              <div class="model-row-split">
+                ${textPanel}
+                <figure class="feature-photo-card">
+                  <div class="feature-photo-frame">
+                    <img
+                      src="${esc(row.image.path)}"
+                      alt="${esc(row.image.caption)}"
+                      class="feature-photo-img"
+                      data-fallback-initials="${esc(row.image.initials || "MM")}"
+                    />
+                  </div>
+                  <figcaption class="feature-photo-caption">${esc(row.image.caption)}</figcaption>
+                </figure>
+              </div>
+            `
+              : textPanel;
+
+            return `
+            <details class="model-row" id="model-${esc(row.id)}">
+              <summary class="model-row-summary">
+                <div class="model-row-header">
+                  <h3 class="model-row-title">${esc(row.title)}</h3>
+                  ${row.teaser ? `<p class="model-row-teaser">${esc(row.teaser)}</p>` : ""}
+                </div>
+                <span class="model-row-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </summary>
+              <div class="model-row-body">
+                ${bodyInner}
+              </div>
+            </details>
+          `;
+          })
+          .join("")}
+      </div>
+    `;
+  }
+
   if (section.layout === "essay" && section.essay) {
     const paragraphsHtml = section.essay.paragraphs
       .map((p) => `<p>${esc(p)}</p>`)

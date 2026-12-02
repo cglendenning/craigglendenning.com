@@ -297,65 +297,77 @@ export const PILLARS = {
       {
         id: "mental-models",
         title: "Mental Models",
-        layout: "numbered",
+        layout: "accordion",
         authoredBy: "ai",
         description:
-          "Reusable frameworks for thinking clearly under uncertainty, aligning behavior with goals, and spotting leverage.",
-        featuredModel: {
-          title: "Emotions Are an Output, Not an Input",
-          diagram: {
-            path: "assets/emotions-output.jpg",
-            initials: "EM",
-            caption: "Hand-drawn sketch: Behavior is the ONLY input to success that matters.",
-          },
-          book: {
-            kicker: "Companion Book",
-            title: "The 7 Habits of Highly Effective People",
-            author: "Stephen R. Covey",
-            principle: "Begin with the End in Mind",
-            caption:
-              "Inspired by Stephen R. Covey's The 7 Habits of Highly Effective People.",
-          },
-          paragraphs: [
-            "It is vital to acknowledge that emotions are an output. Emotions are naturally going to happen throughout any meaningful process — the danger comes when we begin using emotions as an input, letting them steer our behavior out of alignment with what we really want.",
-            "Behavior is what matters. First, establish clearly defined goals — as Stephen Covey teaches in The 7 Habits of Highly Effective People, begin with the end in mind. Then identify the specific behaviors required to move toward that goal, and let your emotions simply be what they are without turning them into the driver of your actions.",
-          ],
-          highlights: [
-            {
-              label: "Core Shift",
-              value: "Output, Not Input",
-              detail: "Feel emotions without letting them steer",
-            },
-            {
-              label: "Anchor",
-              value: "End in Mind",
-              detail: "Clearly defined goals first",
-            },
-            {
-              label: "Execution",
-              value: "Aligned Behavior",
-              detail: "Act on what moves toward the goal",
-            },
-          ],
-        },
-        items: [
+          "Core frameworks I use to align behavior, build foundational habits, and think clearly.",
+        rows: [
           {
-            num: "02",
-            tag: "Reasoning",
-            title: "First Principles",
-            body: "Break complex problems down to their fundamental truths and reason upward rather than defaulting to analogy.",
+            id: "emotions-output",
+            title: "Emotions Are an Output, Not an Input",
+            teaser: "Let emotions be what they are — let goal-aligned behavior drive action.",
+            paragraphs: [
+              "It is vital to acknowledge that emotions are an output. Emotions are naturally going to happen throughout any meaningful process — the danger comes when we begin using emotions as an input, letting them steer our behavior out of alignment with what we really want.",
+              "Behavior is what matters. Start with clearly defined goals, then identify and engage in the specific behaviors required to move toward those goals — allowing your emotions to simply be what they are without turning them into the driver of your actions.",
+            ],
+            highlights: [
+              {
+                label: "Core Shift",
+                value: "Output, Not Input",
+                detail: "Feel emotions without letting them steer",
+              },
+              {
+                label: "Anchor",
+                value: "Clearly Defined Goals",
+                detail: "Know where you're headed first",
+              },
+              {
+                label: "Execution",
+                value: "Aligned Behavior",
+                detail: "Behavior is the input that matters",
+              },
+            ],
+            image: {
+              path: "assets/emotions-output.jpg",
+              initials: "EM",
+              caption: "Hand-drawn sketch: Behavior is the ONLY input to success that matters.",
+            },
           },
           {
-            num: "03",
-            tag: "Decisions",
-            title: "Inversion",
-            body: "Instead of only asking how to succeed, ask what would guarantee failure — and systematically eliminate those paths.",
-          },
-          {
-            num: "04",
-            tag: "Systems",
-            title: "Second-Order Thinking",
-            body: "Look past the immediate result and trace the downstream consequences of a choice weeks and years from now.",
+            id: "green-pyramid",
+            title: "Green Pyramid",
+            teaser: "A hierarchical habit tracker built on foundational priorities rather than flat checklists.",
+            paragraphs: [
+              "Most habit trackers treat every daily habit as equal in a flat list. Green Pyramid is built on a different philosophy: habits are hierarchical. The foundational behaviors at the base of your pyramid — sleep, movement, focus, and core daily discipline — create the stability that makes everything above them possible.",
+              "By organizing your life into a visual Green, Yellow, and Red pyramid with intentional daily check-ins, you can see at a glance whether your foundation is solid and where to refocus your energy before small cracks turn into bigger setbacks.",
+            ],
+            highlights: [
+              {
+                label: "Architecture",
+                value: "Hierarchical",
+                detail: "Foundational habits form the base",
+              },
+              {
+                label: "Visual Signal",
+                value: "Green · Yellow · Red",
+                detail: "Instant clarity on momentum",
+              },
+              {
+                label: "App",
+                value: "Green Pyramid",
+                detail: "Your Best Life on iOS & Android",
+              },
+            ],
+            links: [
+              {
+                label: "Download on the App Store",
+                url: "https://apps.apple.com/us/app/green-pyramid-your-best-life/id6450578276",
+              },
+              {
+                label: "Get it on Google Play",
+                url: "https://play.google.com/store/apps/details?id=com.cglendenning.life_ops",
+              },
+            ],
           },
         ],
       },
