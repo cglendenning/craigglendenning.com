@@ -393,28 +393,39 @@ export const PILLARS = {
       {
         id: "crossfit",
         title: "CrossFit",
-        layout: "cards",
+        layout: "profile",
         authoredBy: "ai",
         description:
-          "Constantly varied functional training, favorite workouts, milestones, and lessons from the gym floor.",
-        items: [
+          "Constantly varied functional training, Hero WODs like Murph, and the community at CrossFit La Verne.",
+        featurePhoto: {
+          slug: "crossfit-murph",
+          initials: "CF",
+          path: "assets/crossfit-murph.jpg",
+          caption: "Taken right after completing Murph at CrossFit La Verne.",
+        },
+        overview: {
+          tag: "CrossFit La Verne · Murph",
+          title: "Hard Things Are Built Together",
+          paragraphs: [
+            "This photo was taken right after finishing Murph at CrossFit La Verne — one of the toughest and most meaningful benchmarks in CrossFit.",
+            "CrossFit is genuinely hard. Pushing through moments like Murph is only sustainable when you have a strong network of people around you — coaches, training partners, and a community that shows up, suffers together, and pulls the best out of you.",
+          ],
+        },
+        highlights: [
           {
-            tag: "Training",
-            title: "Consistency Over Intensity",
-            subtitle: "Core approach",
-            body: "Show up, move well first, and build an engine that supports life outside the gym.",
+            label: "Gym",
+            value: "CrossFit La Verne",
+            detail: "Community & daily training",
           },
           {
-            tag: "Benchmarks",
-            title: "Favorite Workouts & PRs",
-            subtitle: "Track progress",
-            body: "Log your favorite Hero WODs, benchmark times, or lifts you're currently working toward.",
+            label: "Benchmark",
+            value: "Murph",
+            detail: "1 mi · 100 · 200 · 300 · 1 mi",
           },
           {
-            tag: "Community",
-            title: "Training Together",
-            subtitle: "Culture",
-            body: "Notes on the camaraderie, coaching, and accountability that make hard sessions energizing.",
+            label: "Foundation",
+            value: "Network & Grit",
+            detail: "Doing hard things together",
           },
         ],
       },
