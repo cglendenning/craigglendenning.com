@@ -418,6 +418,21 @@ export const PILLARS = {
           ],
           callout:
             "This leap forward is not a degradation of capability — it is a radical expansion of capability.",
+          resume: {
+            label: "Download Resume (PDF)",
+            url: "assets/Resume-Craig-Glendenning.pdf",
+            filename: "Resume-Craig-Glendenning.pdf",
+          },
+        },
+        builderSummary: {
+          title: "What I Enjoy Building & How I Think About Technology",
+          subtitle:
+            "Synthesized from my work as a hands-on platform engineering leader, systems builder, and independent product creator.",
+          paragraphs: [
+            "Across two decades of engineering and leadership — from building and leading ZipRecruiter's pre-IPO Data Infrastructure organization (staying ~60% hands-on even while leading 16 senior engineers and 4 managers) to architecting distributed data platforms at Axon Enterprise and IdenTrust — the through-line has always been turning complex, stalled problems into calm, reliable, automated systems.",
+            "I love building systems where complexity collapses into simplicity: finite-state-machine disaster recovery orchestrators in Go and Nix that fail over live data centers in under 10 minutes with a one-line switch, zero-downtime migrations across hundreds of database nodes, and self-healing Kubernetes platforms that cut manual toil and on-call noise dramatically.",
+            "Today, that builder mindset extends straight into agentic AI and independent product creation — using AI coding workflows to compress 90-day platform builds and boost team velocity, building automated LLM code reviewers, and independently designing and shipping Green Pyramid end to end on iOS and Android with Flutter, OpenAI, and Anthropic.",
+          ],
         },
         experimentPhoto: {
           slug: "stable-diffusion-bunny",
@@ -434,22 +449,19 @@ export const PILLARS = {
         },
         items: [
           {
-            tag: "Philosophy",
-            title: "Means to an End",
-            subtitle: "Builder mindset",
-            body: "Syntax is a tool, not an identity. What matters is clarity of vision, taste, and the ability to ship something useful.",
+            title: "Resilient Distributed Platforms",
+            subtitle: "Go · Nix/NixOS · Kubernetes · Percona · Kafka · Cassandra",
+            body: "Designing fault-tolerant data platforms and repeatable disaster recovery workflows that turn high-stress, multi-team drills into deterministic, zero-data-loss automation.",
           },
           {
-            tag: "Abstraction",
-            title: "From Machine Code to Native Tongue",
-            subtitle: "Evolution of craft",
-            body: "Every layer of abstraction in computing unlocked bigger ideas. Natural language paired with AI is the next great frontier in that lineage.",
+            title: "Unblocking Stalled Systems",
+            subtitle: "Critical-path clarity & zero-downtime execution",
+            body: "Mapping dependencies, stripping away operational friction, and shipping large-scale migrations — from 300+ MySQL nodes to 1,000%+ Aurora throughput gains.",
           },
           {
-            tag: "Leverage",
-            title: "Radical Expansion of Capability",
-            subtitle: "High-level creation",
-            body: "When intelligence is abundant, builders can compose, iterate, and explore at the speed of thought.",
+            title: "AI-Native Products & Workflows",
+            subtitle: "Agentic engineering · OpenAI · Anthropic · Flutter",
+            body: "Treating AI as an exponential force multiplier — from agent-accelerated platform delivery and LLM repository reviewers to shipping Green Pyramid end to end.",
           },
         ],
       },

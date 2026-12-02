@@ -312,6 +312,26 @@ function renderSectionBody(section) {
       `;
     }
 
+    let builderHtml = "";
+    if (section.builderSummary) {
+      const bs = section.builderSummary;
+      const bsParagraphs = (bs.paragraphs || [])
+        .map((p) => `<p>${esc(p)}</p>`)
+        .join("");
+      const resumeBtn = section.essay.resume
+        ? `<div class="resource-links-row"><a href="${esc(section.essay.resume.url)}" download="${esc(section.essay.resume.filename)}" class="resource-link">${esc(section.essay.resume.label)} <span aria-hidden="true">&#8595;</span></a></div>`
+        : "";
+      builderHtml = `
+        <article class="essay-panel">
+          <h3 class="essay-headline">${esc(bs.title)}</h3>
+          <div class="essay-body">
+            ${bsParagraphs}
+          </div>
+          ${resumeBtn}
+        </article>
+      `;
+    }
+
     return `
       <article class="essay-panel">
         <h3 class="essay-headline">${esc(section.essay.headline)}</h3>
@@ -324,8 +344,9 @@ function renderSectionBody(section) {
             : ""
         }
       </article>
+      ${builderHtml}
+      ${cardsHtml ? `<div class="cards-grid" style="margin-bottom: 28px;">${cardsHtml}</div>` : ""}
       ${experimentHtml}
-      ${cardsHtml ? `<div class="cards-grid">${cardsHtml}</div>` : ""}
     `;
   }
 
