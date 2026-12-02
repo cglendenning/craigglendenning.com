@@ -362,6 +362,52 @@ function renderSectionBody(section) {
       `;
     }
 
+    let diagramBlockHtml = "";
+    if (section.diagram) {
+      const d = section.diagram;
+      const linkHtml = d.link
+        ? `<div class="resource-links-row" style="margin-top: 16px;"><a href="${esc(d.link.url)}" target="_blank" rel="noopener noreferrer" class="resource-link">${esc(d.link.label)} <span aria-hidden="true">&#8599;</span></a></div>`
+        : "";
+      diagramBlockHtml = `
+        <figure class="feature-photo-card" style="margin-bottom: 28px;">
+          ${d.title ? `<h3 class="essay-headline" style="margin-bottom: 14px;">${esc(d.title)}</h3>` : ""}
+          <div class="feature-photo-frame ${d.lightSurface ? "feature-photo-frame--diagram" : ""}">
+            <img
+              src="${esc(d.path)}"
+              alt="${esc(d.caption)}"
+              class="feature-photo-img"
+              data-fallback-initials="${esc(d.initials || "DG")}"
+            />
+          </div>
+          <figcaption class="feature-photo-caption">${esc(d.caption)}</figcaption>
+          ${linkHtml}
+        </figure>
+      `;
+    }
+
+    let extraPanelsHtml = "";
+    if (section.extraPanels && section.extraPanels.length) {
+      extraPanelsHtml = section.extraPanels
+        .map((panel) => {
+          const pHtml = (panel.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("");
+          const cHtml = panel.callout
+            ? `<div class="essay-callout">${esc(panel.callout)}</div>`
+            : "";
+          return `
+            <article class="essay-panel">
+              <h3 class="essay-headline">${esc(panel.headline)}</h3>
+              <div class="essay-body">${pHtml}</div>
+              ${cHtml}
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    const pageDisclaimerHtml = section.disclaimer
+      ? `<p class="essay-disclaimer" style="margin-top: 8px; margin-bottom: 24px;">${esc(section.disclaimer)}</p>`
+      : "";
+
     return `
       <article class="essay-panel">
         <h3 class="essay-headline">${esc(section.essay.headline)}</h3>
@@ -373,10 +419,18 @@ function renderSectionBody(section) {
             ? `<div class="essay-callout">${esc(section.essay.callout)}</div>`
             : ""
         }
+        ${
+          section.essay.disclaimer
+            ? `<p class="essay-disclaimer">${esc(section.essay.disclaimer)}</p>`
+            : ""
+        }
       </article>
+      ${diagramBlockHtml}
+      ${extraPanelsHtml}
       ${builderHtml}
       ${cardsHtml ? `<div class="cards-grid" style="margin-bottom: 28px;">${cardsHtml}</div>` : ""}
       ${experimentHtml}
+      ${pageDisclaimerHtml}
     `;
   }
 
