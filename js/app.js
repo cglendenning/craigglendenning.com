@@ -510,7 +510,6 @@ function renderPillar(pillarId, activeSectionId) {
   return `
     <div class="view-enter">
       <header class="pillar-header">
-        <p class="eyebrow">Pillar ${pillar.index}</p>
         <h1 class="pillar-title">${esc(pillar.title)}</h1>
         <p class="pillar-intro">${esc(pillar.intro)}</p>
         ${subnav}
