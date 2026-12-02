@@ -647,7 +647,7 @@ button {
 
 .essay-callout {
   margin-top: 26px;
-  padding: 18px 22px;
+  padding: 18px 24px;
   border-radius: var(--radius-md);
   background: var(--accent-soft);
   border: 1px solid var(--border-strong);
@@ -656,6 +656,7 @@ button {
   font-weight: 500;
   color: var(--accent-bright);
   line-height: 1.55;
+  text-align: center;
   box-shadow: 0 0 24px rgba(0, 229, 255, 0.1);
 }
 

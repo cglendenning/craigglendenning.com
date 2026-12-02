@@ -602,8 +602,8 @@ export const PILLARS = {
             "Greg Glassman's seminal CrossFit Journal work, \"What Is Fitness?\", remains just as powerful today as the day it was written — truly complete in its creation.",
           ],
           link: {
-            label: "Read Greg Glassman's \"What Is Fitness?\" in the CrossFit Journal",
-            url: "https://www.crossfit.com/essentials/what-is-fitness",
+            label: "Read Greg Glassman's \"What Is Fitness?\" (CrossFit Journal PDF)",
+            url: "https://library.crossfit.com/free/pdf/CFJ-trial.pdf",
           },
         },
         highlights: [
@@ -741,15 +741,17 @@ export const PILLARS = {
         layout: "essay",
         authoredBy: "ai",
         description:
-          "Many words across traditions and languages, all pointing toward the exact same reality.",
+          "Many words across traditions, languages, and eras — all pointing toward the exact same non-object substrate.",
         essay: {
           headline: "Many Words for the Same Thing",
           paragraphs: [
-            "We use many different words to describe the exact same thing — Spirit, Soul, Awareness, Presence, Consciousness, Being.",
-            "Different traditions, teachers, and languages dress this reality in different vocabulary, which can make it sound like people are talking about competing ideas when they are really pointing at the very same quiet essence underneath thought and form.",
-            "When you hear words like spirit, soul, and awareness as synonyms pointing to one shared truth, the friction between labels dissolves — leaving direct experience rather than debate over terminology.",
+            "Human language is remarkably effective for describing objects — chairs, mountains, clocks, and bodies — because objects have edges, locations, and duration. Yet we continually reach for words to point at something that is not an object at all: the non-entity that lives outside of physical matter reality and outside of time, the essential substrate out of which all of our existence comes. Because a non-object can never be fully captured in vocabulary, cultures across history have invented many different words that are ultimately synonyms pointing at the exact same timeless reality.",
+            "Spirit comes from the Latin spiritus — literally 'breath' or 'wind,' echoing the Hebrew ruach and Greek pneuma — naming the invisible animating force of life that moves through everything without ever being seen as a material thing. Soul traces back to the Old English sāwol and the Greek psyche, pointing to the indivisible inner essence that endures untouched beneath shifting thoughts, roles, and circumstances. Awareness, rooted in the Old English gewær ('awake, watchful'), strips away religious framing altogether to name the open, silent witnessing presence in which every thought, emotion, and perception arises.",
+            "Across spiritual traditions, the same pointer takes deeper reverential names. God, descending from the Proto-Germanic gudan ('that which is invoked'), stands as an umbrella name for the ultimate source and ground of being rather than a separate object inside the universe. Christ derives from the Greek Christos ('the anointed one,' translating the Hebrew Mashiach) and points beyond history to awakened, universal presence — Christ consciousness fully realized in lived experience. In the Hebrew Bible, Yahweh (the sacred four-letter Tetragrammaton, YHWH, rooted in the verb 'to be' — 'I AM THAT I AM') was held as too sacred to even be spoken aloud, an extraordinarily apt way to honor an essential substrate that exists prior to human concepts and refuses to be reduced to a word.",
+            "Eastern traditions and contemporary contemplation converge on the exact same pointer. The Tao — from the classical Chinese Dào, meaning 'the Way' — opens the Tao Te Ching with the warning that 'the Tao that can be spoken is not the eternal Tao,' acknowledging the exact same mystery as the unspoken name of Yahweh. And The Now — from the Old English nū — points not to a fleeting tick on a clock, but to the timeless, ever-present doorway outside past and future where all reality actually happens. Different origins, different centuries, different accents — yet every single one of these words is a finger pointing at the exact same moon.",
           ],
-          callout: "Spirit · Soul · Awareness — different words, one shared reality.",
+          callout:
+            "Spirit · Soul · Awareness · God · Christ · Yahweh · The Tao · The Now — different words, one shared reality.",
         },
         items: [],
       },
