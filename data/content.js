@@ -279,22 +279,28 @@ export const PILLARS = {
         layout: "numbered",
         authoredBy: "ai",
         description:
-          "Reusable frameworks for thinking clearly under uncertainty, spotting leverage, and avoiding common traps.",
+          "Reusable frameworks for thinking clearly under uncertainty, aligning behavior with goals, and spotting leverage.",
         items: [
           {
             num: "01",
+            tag: "Behavior & Goals",
+            title: "Emotions Are an Output, Not an Input",
+            body: "Acknowledge that emotions are an output. When we treat emotions as an input, they can pull our behavior out of alignment with what we truly want. Behavior is what moves the needle: start with clearly defined goals, then identify and engage in the specific behaviors required to move toward them.",
+          },
+          {
+            num: "02",
             tag: "Reasoning",
             title: "First Principles",
             body: "Break complex problems down to their fundamental truths and reason upward rather than defaulting to analogy.",
           },
           {
-            num: "02",
+            num: "03",
             tag: "Decisions",
             title: "Inversion",
             body: "Instead of only asking how to succeed, ask what would guarantee failure — and systematically eliminate those paths.",
           },
           {
-            num: "03",
+            num: "04",
             tag: "Systems",
             title: "Second-Order Thinking",
             body: "Look past the immediate result and trace the downstream consequences of a choice weeks and years from now.",
