@@ -1,91 +1,11 @@
 import { AUTHORSHIP, SITE, PILLARS, PILLAR_ORDER } from "../data/content.js";
 
 const appEl = document.getElementById("app");
-const photoUploadInput = document.getElementById("photoUploadInput");
 const footerYear = document.getElementById("footerYear");
 
 if (footerYear) {
   footerYear.textContent = new Date().getFullYear();
 }
-
-/* ==========================================================================
-   Portrait Resolution (assets/craig.jpg OR local browser preview)
-   ========================================================================== */
-
-const PHOTO_PREVIEW_KEY = "cg_photo_preview";
-const MENTOR_PHOTO_PREFIX = "cg_mentor_photo_";
-const FEATURE_PHOTO_PREFIX = "cg_feature_photo_";
-let resolvedPhotoSrc = localStorage.getItem(PHOTO_PREVIEW_KEY) || null;
-let activeUploadTarget = { type: "hero", slug: null };
-
-function checkAssetPhoto(src) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => resolve(src);
-    img.onerror = () => resolve(null);
-    img.src = src;
-  });
-}
-
-async function resolvePortrait() {
-  const assetOk = await checkAssetPhoto(SITE.photoPath);
-  if (assetOk) {
-    resolvedPhotoSrc = assetOk;
-    if (getRoute().tab === "home") {
-      render();
-    }
-  }
-}
-
-function handlePhotoFile(file) {
-  if (!file || !file.type.startsWith("image/")) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    const dataUrl = reader.result;
-    if (activeUploadTarget.type === "mentor" && activeUploadTarget.slug) {
-      try {
-        localStorage.setItem(
-          MENTOR_PHOTO_PREFIX + activeUploadTarget.slug,
-          dataUrl
-        );
-      } catch {
-        // Ignore storage quota errors
-      }
-      render();
-      return;
-    }
-
-    if (activeUploadTarget.type === "feature" && activeUploadTarget.slug) {
-      try {
-        localStorage.setItem(
-          FEATURE_PHOTO_PREFIX + activeUploadTarget.slug,
-          dataUrl
-        );
-      } catch {
-        // Ignore storage quota errors
-      }
-      render();
-      return;
-    }
-
-    resolvedPhotoSrc = dataUrl;
-    try {
-      localStorage.setItem(PHOTO_PREVIEW_KEY, resolvedPhotoSrc);
-    } catch {
-      // Ignore quota errors for very large images; still preview in memory
-    }
-    if (getRoute().tab === "home") {
-      render();
-    }
-  };
-  reader.readAsDataURL(file);
-}
-
-photoUploadInput?.addEventListener("change", (e) => {
-  const file = e.target.files?.[0];
-  handlePhotoFile(file);
-  e.target.value = "";
-});
 
 /* ==========================================================================
    Hash Routing (#home, #mind, #mind/mentors, #body/crossfit, #spirit/sky)
@@ -154,21 +74,6 @@ function renderProvenanceBadge(authoredBy = "ai") {
    ========================================================================== */
 
 function renderHome() {
-  const portraitInner = resolvedPhotoSrc
-    ? `
-      <img src="${resolvedPhotoSrc}" alt="${esc(SITE.name)}" class="portrait-img" />
-      <button type="button" class="portrait-overlay-btn" id="changePhotoBtn">Change photo</button>
-    `
-    : `
-      <div class="portrait-placeholder">
-        <div class="portrait-initials">CG</div>
-        <p class="portrait-hint">Add your photo at <code>assets/craig.jpg</code> or preview one right now.</p>
-        <button type="button" class="portrait-upload-btn" id="uploadPhotoBtn">
-          <span>+ Upload Photo</span>
-        </button>
-      </div>
-    `;
-
   const summaryHtml = (SITE.heroSummary || [])
     .map(
       (item) =>
@@ -206,14 +111,14 @@ function renderHome() {
     <div class="view-enter">
       <section class="hero" aria-label="Introduction">
         <div class="portrait-column">
-          <div class="portrait-frame" id="portraitFrame">
-            ${portraitInner}
+          <div class="portrait-frame">
+            <img
+              src="${esc(SITE.photoPath)}"
+              alt="${esc(SITE.name)}"
+              class="portrait-img"
+              data-fallback-initials="CG"
+            />
           </div>
-          ${
-            !resolvedPhotoSrc
-              ? `<p class="portrait-caption">Drag &amp; drop your photo here to preview</p>`
-              : ""
-          }
         </div>
 
         <div class="hero-content">
@@ -233,7 +138,7 @@ function renderHome() {
         </div>
       </section>
 
-      <section class="pillars-section" aria-label="Three Pillars">
+      <section class="pillars-section" aria-label="Explore the Site">
         <div class="section-heading-row">
           <h2 class="section-heading">Explore the Site</h2>
           <p class="section-subheading">Select a tab or jump directly to any section</p>
@@ -246,53 +151,49 @@ function renderHome() {
   `;
 }
 
+function renderProfileCards(list) {
+  return `
+    <div class="mentors-list">
+      ${list
+        .map((person) => {
+          const isExternal = person.credit?.url?.startsWith("http");
+          const creditHtml = person.credit
+            ? isExternal
+              ? `<p class="mentor-credit"><a href="${esc(person.credit.url)}" target="_blank" rel="noopener noreferrer">${esc(person.credit.license)}</a></p>`
+              : `<p class="mentor-credit">${esc(person.credit.license)}</p>`
+            : "";
+          return `
+        <article class="mentor-card" data-mentor="${esc(person.slug)}">
+          <div class="mentor-photo-col">
+            <div class="mentor-photo-wrap">
+              <img
+                src="${esc(person.photo)}"
+                alt="${esc(person.name)}"
+                class="mentor-photo"
+                data-initials="${esc(person.initials)}"
+              />
+            </div>
+            ${creditHtml}
+          </div>
+          <div class="mentor-content">
+            <div class="entry-meta">
+              <span class="entry-tag">${esc(person.tag)}</span>
+            </div>
+            <h3 class="mentor-name">${esc(person.name)}</h3>
+            <p class="mentor-role">${esc(person.role)}</p>
+            <p class="mentor-bio">${esc(person.body)}</p>
+          </div>
+        </article>
+      `;
+        })
+        .join("")}
+    </div>
+  `;
+}
+
 function renderSectionBody(section) {
   if (section.layout === "mentors") {
-    return `
-      <div class="mentors-list">
-        ${section.items
-          .map((mentor) => {
-            const cachedPreview = localStorage.getItem(
-              MENTOR_PHOTO_PREFIX + mentor.slug
-            );
-            const imgSrc = cachedPreview || mentor.photo;
-            const creditHtml =
-              !cachedPreview && mentor.credit
-                ? `<p class="mentor-credit"><a href="${esc(mentor.credit.url)}" target="_blank" rel="noopener noreferrer">${esc(mentor.credit.license)}</a></p>`
-                : "";
-            return `
-          <article class="mentor-card" data-mentor="${esc(mentor.slug)}">
-            <div class="mentor-photo-col">
-              <div class="mentor-photo-wrap">
-                <img
-                  src="${esc(imgSrc)}"
-                  alt="${esc(mentor.name)}"
-                  class="mentor-photo"
-                  data-initials="${esc(mentor.initials)}"
-                />
-                <button
-                  type="button"
-                  class="mentor-photo-btn"
-                  data-upload-mentor="${esc(mentor.slug)}"
-                  title="Preview a photo for ${esc(mentor.name)} (or save to ${esc(mentor.photo)})"
-                >Photo</button>
-              </div>
-              ${creditHtml}
-            </div>
-            <div class="mentor-content">
-              <div class="entry-meta">
-                <span class="entry-tag">${esc(mentor.tag)}</span>
-              </div>
-              <h3 class="mentor-name">${esc(mentor.name)}</h3>
-              <p class="mentor-role">${esc(mentor.role)}</p>
-              <p class="mentor-bio">${esc(mentor.body)}</p>
-            </div>
-          </article>
-        `;
-          })
-          .join("")}
-      </div>
-    `;
+    return renderProfileCards(section.items);
   }
 
   if (section.layout === "essay" && section.essay) {
@@ -317,28 +218,19 @@ function renderSectionBody(section) {
     let experimentHtml = "";
     if (section.experimentPhoto) {
       const exp = section.experimentPhoto;
-      const cachedExp = localStorage.getItem(FEATURE_PHOTO_PREFIX + exp.slug);
-      const expSrc = cachedExp || exp.path;
       const expParagraphs = (exp.paragraphs || [])
         .map((p) => `<p>${esc(p)}</p>`)
         .join("");
       experimentHtml = `
         <div class="feature-split" style="margin-bottom: 24px;">
           <figure class="feature-photo-card">
-            <div class="feature-photo-frame" data-feature-frame="${esc(exp.slug)}">
+            <div class="feature-photo-frame">
               <img
-                src="${esc(expSrc)}"
+                src="${esc(exp.path)}"
                 alt="${esc(exp.caption)}"
                 class="feature-photo-img"
-                data-feature-slug="${esc(exp.slug)}"
-                data-feature-path="${esc(exp.path)}"
-                data-feature-initials="${esc(exp.initials || "AI")}"
+                data-fallback-initials="${esc(exp.initials || "AI")}"
               />
-              <button
-                type="button"
-                class="portrait-overlay-btn"
-                data-upload-feature="${esc(exp.slug)}"
-              >Change photo</button>
             </div>
             <figcaption class="feature-photo-caption">${esc(exp.caption)}</figcaption>
           </figure>
@@ -375,13 +267,9 @@ function renderSectionBody(section) {
 
   if (section.layout === "coffee" || section.layout === "profile") {
     const photo = section.featurePhoto;
-    const cachedFeature = localStorage.getItem(
-      FEATURE_PHOTO_PREFIX + photo.slug
-    );
-    const photoSrc = cachedFeature || photo.path;
     const mainBlock = section.roaster || section.overview;
     const specs = section.rig || section.highlights || [];
-    const initials = photo.initials || "SF";
+    const initials = photo.initials || "CG";
     const mainParagraphs = (mainBlock?.paragraphs || [])
       .map((p) => `<p>${esc(p)}</p>`)
       .join("");
@@ -400,27 +288,16 @@ function renderSectionBody(section) {
     const station = section.stationPhoto;
     let stationHtml = "";
     if (station) {
-      const cachedStation = localStorage.getItem(
-        FEATURE_PHOTO_PREFIX + station.slug
-      );
-      const stationSrc = cachedStation || station.path;
       stationHtml = `
         <div class="feature-split" style="margin-top: 24px;">
           <figure class="feature-photo-card">
-            <div class="feature-photo-frame" data-feature-frame="${esc(station.slug)}">
+            <div class="feature-photo-frame">
               <img
-                src="${esc(stationSrc)}"
+                src="${esc(station.path)}"
                 alt="${esc(station.caption)}"
                 class="feature-photo-img"
-                data-feature-slug="${esc(station.slug)}"
-                data-feature-path="${esc(station.path)}"
-                data-feature-initials="${esc(station.initials || "IMG")}"
+                data-fallback-initials="${esc(station.initials || "RIG")}"
               />
-              <button
-                type="button"
-                class="portrait-overlay-btn"
-                data-upload-feature="${esc(station.slug)}"
-              >Change photo</button>
             </div>
             <figcaption class="feature-photo-caption">${esc(station.caption)}</figcaption>
           </figure>
@@ -455,51 +332,6 @@ function renderSectionBody(section) {
 
     function renderArtistGroup(list, heading) {
       if (!list?.length) return "";
-      const cards = list
-        .map((artist) => {
-          const cachedPreview = localStorage.getItem(
-            MENTOR_PHOTO_PREFIX + artist.slug
-          );
-          const imgSrc = cachedPreview || artist.photo;
-          const isExternal = artist.credit?.url?.startsWith("http");
-          const creditHtml =
-            !cachedPreview && artist.credit
-              ? isExternal
-                ? `<p class="mentor-credit"><a href="${esc(artist.credit.url)}" target="_blank" rel="noopener noreferrer">${esc(artist.credit.license)}</a></p>`
-                : `<p class="mentor-credit">${esc(artist.credit.license)}</p>`
-              : "";
-          return `
-          <article class="mentor-card" data-mentor="${esc(artist.slug)}">
-            <div class="mentor-photo-col">
-              <div class="mentor-photo-wrap">
-                <img
-                  src="${esc(imgSrc)}"
-                  alt="${esc(artist.name)}"
-                  class="mentor-photo"
-                  data-initials="${esc(artist.initials)}"
-                />
-                <button
-                  type="button"
-                  class="mentor-photo-btn"
-                  data-upload-mentor="${esc(artist.slug)}"
-                  title="Preview a photo for ${esc(artist.name)}"
-                >Photo</button>
-              </div>
-              ${creditHtml}
-            </div>
-            <div class="mentor-content">
-              <div class="entry-meta">
-                <span class="entry-tag">${esc(artist.tag)}</span>
-              </div>
-              <h3 class="mentor-name">${esc(artist.name)}</h3>
-              <p class="mentor-role">${esc(artist.role)}</p>
-              <p class="mentor-bio">${esc(artist.body)}</p>
-            </div>
-          </article>
-        `;
-        })
-        .join("");
-
       return `
         <div style="margin-top: 32px;">
           ${
@@ -515,9 +347,7 @@ function renderSectionBody(section) {
           `
               : ""
           }
-          <div class="mentors-list">
-            ${cards}
-          </div>
+          ${renderProfileCards(list)}
         </div>
       `;
     }
@@ -530,20 +360,13 @@ function renderSectionBody(section) {
       ${artistsHtml}
       <div class="feature-split" style="${artistsHtml ? "margin-top: 32px;" : ""}">
         <figure class="feature-photo-card">
-          <div class="feature-photo-frame" data-feature-frame="${esc(photo.slug)}">
+          <div class="feature-photo-frame">
             <img
-              src="${esc(photoSrc)}"
+              src="${esc(photo.path)}"
               alt="${esc(photo.caption)}"
               class="feature-photo-img"
-              data-feature-slug="${esc(photo.slug)}"
-              data-feature-path="${esc(photo.path)}"
-              data-feature-initials="${esc(initials)}"
+              data-fallback-initials="${esc(initials)}"
             />
-            <button
-              type="button"
-              class="portrait-overlay-btn"
-              data-upload-feature="${esc(photo.slug)}"
-            >Change photo</button>
           </div>
           <figcaption class="feature-photo-caption">${esc(photo.caption)}</figcaption>
         </figure>
@@ -743,43 +566,9 @@ function renderPillar(pillarId, activeSectionId) {
   `;
 }
 
-function bindHomeInteractions() {
-  const uploadBtn = document.getElementById("uploadPhotoBtn");
-  const changeBtn = document.getElementById("changePhotoBtn");
-  const frame = document.getElementById("portraitFrame");
-
-  uploadBtn?.addEventListener("click", () => {
-    activeUploadTarget = { type: "hero", slug: null };
-    photoUploadInput?.click();
-  });
-  changeBtn?.addEventListener("click", () => {
-    activeUploadTarget = { type: "hero", slug: null };
-    photoUploadInput?.click();
-  });
-
-  if (frame) {
-    frame.addEventListener("dragover", (e) => {
-      e.preventDefault();
-      frame.classList.add("is-dragover");
-    });
-    frame.addEventListener("dragleave", () => {
-      frame.classList.remove("is-dragover");
-    });
-    frame.addEventListener("drop", (e) => {
-      e.preventDefault();
-      frame.classList.remove("is-dragover");
-      activeUploadTarget = { type: "hero", slug: null };
-      const file = e.dataTransfer?.files?.[0];
-      handlePhotoFile(file);
-    });
-  }
-}
-
-function bindMentorInteractions() {
+function bindImageFallbacks() {
   document.querySelectorAll(".mentor-photo").forEach((img) => {
     img.addEventListener("error", () => {
-      const wrap = img.parentElement;
-      if (!wrap) return;
       const initials = document.createElement("span");
       initials.className = "mentor-initials";
       initials.textContent = img.dataset.initials || "";
@@ -787,47 +576,12 @@ function bindMentorInteractions() {
     });
   });
 
-  document.querySelectorAll("[data-upload-mentor]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeUploadTarget = {
-        type: "mentor",
-        slug: btn.dataset.uploadMentor,
-      };
-      photoUploadInput?.click();
-    });
-  });
-
-  document.querySelectorAll(".feature-photo-img").forEach((img) => {
+  document.querySelectorAll("[data-fallback-initials]").forEach((img) => {
     img.addEventListener("error", () => {
-      const wrap = img.parentElement;
-      if (!wrap) return;
-      const slug = img.dataset.featureSlug;
-      const path = img.dataset.featurePath;
-      const badgeText = img.dataset.featureInitials || "IMG";
       const placeholder = document.createElement("div");
       placeholder.className = "portrait-placeholder";
-      placeholder.innerHTML = `
-        <div class="portrait-initials" style="font-size: 18px;">${esc(badgeText)}</div>
-        <p class="portrait-hint">Save photo at <code>${esc(path)}</code> or preview it now.</p>
-        <button type="button" class="portrait-upload-btn" data-upload-feature="${esc(slug)}">+ Upload Photo</button>
-      `;
+      placeholder.innerHTML = `<div class="portrait-initials">${esc(img.dataset.fallbackInitials || "CG")}</div>`;
       img.replaceWith(placeholder);
-      placeholder
-        .querySelector("[data-upload-feature]")
-        ?.addEventListener("click", () => {
-          activeUploadTarget = { type: "feature", slug };
-          photoUploadInput?.click();
-        });
-    });
-  });
-
-  document.querySelectorAll("[data-upload-feature]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeUploadTarget = {
-        type: "feature",
-        slug: btn.dataset.uploadFeature,
-      };
-      photoUploadInput?.click();
     });
   });
 }
@@ -839,19 +593,17 @@ function render() {
 
   if (tab === "home") {
     appEl.innerHTML = renderHome();
-    bindHomeInteractions();
   } else {
     appEl.innerHTML = renderPillar(tab, section);
-    bindMentorInteractions();
   }
 
+  bindImageFallbacks();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 /* ==========================================================================
-   Boot — render immediately, then check for assets/craig.jpg
+   Boot
    ========================================================================== */
 
 window.addEventListener("hashchange", render);
 render();
-resolvePortrait();
