@@ -55,16 +55,9 @@ function esc(str = "") {
 
 function renderProvenanceBadge(authoredBy = "ai") {
   const info = AUTHORSHIP[authoredBy] || AUTHORSHIP.ai;
-  const cls =
-    info.type === "human"
-      ? "provenance-badge provenance-badge--human"
-      : "provenance-badge";
   return `
     <div class="provenance-row">
-      <span class="${cls}">
-        <span class="provenance-dot" aria-hidden="true"></span>
-        ${esc(info.label)}
-      </span>
+      <p class="provenance-note">${esc(info.label)}</p>
     </div>
   `;
 }
@@ -128,6 +121,7 @@ function renderProfileCards(list) {
                 alt="${esc(person.name)}"
                 class="mentor-photo"
                 data-initials="${esc(person.initials)}"
+                ${person.photoPosition ? `style="object-position: ${esc(person.photoPosition)};"` : ""}
               />
             </div>
             ${creditHtml}
