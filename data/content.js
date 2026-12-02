@@ -302,6 +302,16 @@ export const PILLARS = {
             role: "MIT Physicist & Author of The Science of God",
             body: "Dr. Gerald Schroeder's ability to bridge modern science and biblical wisdom is unparalleled. Holding a Ph.D. from MIT in nuclear physics and earth sciences, and known for landmark works like The Science of God, he demonstrates with remarkable rigor and clarity that deep scientific inquiry and ancient biblical insight are not in conflict — they illuminate the same underlying reality from complementary perspectives.",
           },
+          {
+            slug: "mark-divine",
+            initials: "MD",
+            photo: "assets/mentors/mark-divine.jpg",
+            credit: null,
+            tag: "Mental Toughness & Breath",
+            name: "Commander Mark Divine",
+            role: "Retired U.S. Navy SEAL Commander · Founder of SEALFIT & Unbeatable Mind",
+            body: "Retired Navy SEAL Commander Mark Divine gave me two powerful tools that have been deeply transformative in my life: box breathing — a simple, disciplined breath cadence to steady the nervous system and stay clear-headed under pressure — and the practice of micro-goals, breaking daunting challenges down into the immediate next win so forward momentum never stops.",
+          },
         ],
         closingFeature: {
           photo: "assets/mentors-brandon-turner-summit.jpg",
