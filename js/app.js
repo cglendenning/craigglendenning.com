@@ -1,0 +1,537 @@
+import { AUTHORSHIP, SITE, PILLARS, PILLAR_ORDER } from "../data/content.js";
+
+const appEl = document.getElementById("app");
+const hudToggleBtn = document.getElementById("hudToggle");
+const hudToggleLabel = document.getElementById("hudToggleLabel");
+const photoUploadInput = document.getElementById("photoUploadInput");
+const footerYear = document.getElementById("footerYear");
+
+footerYear.textContent = new Date().getFullYear();
+
+/* ==========================================================================
+   HUD Mode Toggle (Full Stark HUD vs Stealth Dark — always dark aqua)
+   ========================================================================== */
+
+const HUD_KEY = "cg_hud_mode";
+
+function applyHudMode(mode) {
+  const normalized = mode === "stealth" ? "stealth" : "full";
+  document.documentElement.dataset.hud = normalized;
+  if (hudToggleLabel) {
+    hudToggleLabel.textContent = normalized === "full" ? "HUD" : "STEALTH";
+  }
+}
+
+function initHudMode() {
+  const saved = localStorage.getItem(HUD_KEY);
+  applyHudMode(saved || "full");
+}
+
+hudToggleBtn?.addEventListener("click", () => {
+  const next =
+    document.documentElement.dataset.hud === "stealth" ? "full" : "stealth";
+  applyHudMode(next);
+  localStorage.setItem(HUD_KEY, next);
+});
+
+/* ==========================================================================
+   Portrait Resolution (assets/craig.jpg OR local browser preview)
+   ========================================================================== */
+
+const PHOTO_PREVIEW_KEY = "cg_photo_preview";
+const MENTOR_PHOTO_PREFIX = "cg_mentor_photo_";
+let resolvedPhotoSrc = null;
+let activeUploadTarget = { type: "hero", slug: null };
+
+function checkAssetPhoto(src) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(src);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+async function resolvePortrait() {
+  const assetOk = await checkAssetPhoto(SITE.photoPath);
+  if (assetOk) {
+    resolvedPhotoSrc = assetOk;
+    return;
+  }
+  const savedPreview = localStorage.getItem(PHOTO_PREVIEW_KEY);
+  if (savedPreview) {
+    resolvedPhotoSrc = savedPreview;
+  }
+}
+
+function handlePhotoFile(file) {
+  if (!file || !file.type.startsWith("image/")) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const dataUrl = reader.result;
+    if (activeUploadTarget.type === "mentor" && activeUploadTarget.slug) {
+      try {
+        localStorage.setItem(MENTOR_PHOTO_PREFIX + activeUploadTarget.slug, dataUrl);
+      } catch {
+        // Ignore storage quota errors
+      }
+      render();
+      return;
+    }
+
+    resolvedPhotoSrc = dataUrl;
+    try {
+      localStorage.setItem(PHOTO_PREVIEW_KEY, resolvedPhotoSrc);
+    } catch {
+      // Ignore quota errors for very large images; still preview in memory
+    }
+    if (getRoute().tab === "home") {
+      render();
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+photoUploadInput.addEventListener("change", (e) => {
+  const file = e.target.files?.[0];
+  handlePhotoFile(file);
+  e.target.value = "";
+});
+
+/* ==========================================================================
+   Hash Routing (#home, #mind, #mind/mentors, #body/crossfit, #spirit/sky)
+   ========================================================================== */
+
+function getRoute() {
+  const raw = window.location.hash.replace(/^#\/?/, "").trim().toLowerCase();
+  if (!raw || raw === "home") {
+    return { tab: "home", section: null };
+  }
+  const [tab, section] = raw.split("/");
+  if (PILLARS[tab]) {
+    const validSection = PILLARS[tab].sections.some((s) => s.id === section)
+      ? section
+      : null;
+    return { tab, section: validSection };
+  }
+  return { tab: "home", section: null };
+}
+
+function updateNavAndTheme(tab) {
+  document.documentElement.dataset.pillar = tab;
+  document.querySelectorAll(".nav-tab").forEach((link) => {
+    const active = link.dataset.tab === tab;
+    link.classList.toggle("is-active", active);
+    if (active) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+  const titleSuffix = tab === "home" ? "" : ` — ${PILLARS[tab].title}`;
+  document.title = `${SITE.name}${titleSuffix}`;
+}
+
+/* ==========================================================================
+   HTML Escape & Provenance Helpers
+   ========================================================================== */
+
+function esc(str = "") {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderProvenanceBadge(authoredBy = "ai") {
+  const info = AUTHORSHIP[authoredBy] || AUTHORSHIP.ai;
+  const cls =
+    info.type === "human"
+      ? "provenance-badge provenance-badge--human"
+      : "provenance-badge";
+  return `
+    <div class="provenance-row">
+      <span class="${cls}">
+        <span class="provenance-dot" aria-hidden="true"></span>
+        ${esc(info.label)}
+      </span>
+    </div>
+  `;
+}
+
+/* ==========================================================================
+   Renderers
+   ========================================================================== */
+
+function renderHome() {
+  const portraitInner = resolvedPhotoSrc
+    ? `
+      <img src="${resolvedPhotoSrc}" alt="${esc(SITE.name)}" class="portrait-img" />
+      <button type="button" class="portrait-overlay-btn" id="changePhotoBtn">Change photo</button>
+    `
+    : `
+      <div class="portrait-placeholder">
+        <div class="portrait-initials">CG</div>
+        <p class="portrait-hint">Drop your portrait at <code>assets/craig.jpg</code> or preview one right now.</p>
+        <button type="button" class="portrait-upload-btn" id="uploadPhotoBtn">
+          <span>+ Preview Photo</span>
+        </button>
+      </div>
+    `;
+
+  const pillarCards = PILLAR_ORDER.map((key) => {
+    const p = PILLARS[key];
+    const pills = p.sections
+      .map(
+        (s) =>
+          `<a class="pillar-pill" href="#${p.id}/${s.id}">${esc(s.title)}</a>`
+      )
+      .join("");
+
+    return `
+      <article class="pillar-card">
+        <div>
+          <a href="#${p.id}">
+            <div class="pillar-card-top">
+              <span class="pillar-index">SYS.${p.index}</span>
+              <span class="pillar-arrow" aria-hidden="true">&#8599;</span>
+            </div>
+            <h3>${esc(p.title)}</h3>
+            <p>${esc(p.summary)}</p>
+          </a>
+        </div>
+        <div class="pillar-pills">${pills}</div>
+      </article>
+    `;
+  }).join("");
+
+  return `
+    <div class="view-enter">
+      <section class="hero" aria-label="Introduction">
+        <div class="portrait-column">
+          <div class="portrait-frame" id="portraitFrame">
+            ${portraitInner}
+          </div>
+          ${
+            !resolvedPhotoSrc
+              ? `<p class="portrait-caption">Drag &amp; drop an image onto the frame to preview</p>`
+              : ""
+          }
+        </div>
+
+        <div class="hero-content">
+          <p class="eyebrow">${esc(SITE.tagline)}</p>
+          <h1 class="hero-title">${esc(SITE.name)}</h1>
+          ${renderProvenanceBadge(SITE.authoredBy)}
+          <p class="hero-lead">${esc(SITE.heroLead)}</p>
+          <p class="hero-body">${esc(SITE.heroBody)}</p>
+          <div class="hero-actions">
+            <a href="#mind" class="btn btn-primary">Explore Mind</a>
+            <a href="#body" class="btn btn-ghost">Body</a>
+            <a href="#spirit" class="btn btn-ghost">Spirit</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="pillars-section" aria-label="Three Pillars">
+        <div class="section-heading-row">
+          <h2 class="section-heading">Three Pillars</h2>
+          <p class="section-subheading">// SELECT A MODULE OR JUMP TO ANY SECTION</p>
+        </div>
+        <div class="pillars-grid">
+          ${pillarCards}
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+function renderSectionBody(section) {
+  if (section.layout === "mentors") {
+    return `
+      <div class="mentors-list">
+        ${section.items
+          .map((mentor) => {
+            const cachedPreview = localStorage.getItem(
+              MENTOR_PHOTO_PREFIX + mentor.slug
+            );
+            const imgSrc = cachedPreview || mentor.photo;
+            const creditHtml =
+              !cachedPreview && mentor.credit
+                ? `<p class="mentor-credit"><a href="${esc(mentor.credit.url)}" target="_blank" rel="noopener noreferrer">${esc(mentor.credit.license)}</a></p>`
+                : "";
+            return `
+          <article class="mentor-card" data-mentor="${esc(mentor.slug)}">
+            <div class="mentor-photo-col">
+              <div class="mentor-photo-wrap">
+                <img
+                  src="${esc(imgSrc)}"
+                  alt="${esc(mentor.name)}"
+                  class="mentor-photo"
+                  data-initials="${esc(mentor.initials)}"
+                />
+                <button
+                  type="button"
+                  class="mentor-photo-btn"
+                  data-upload-mentor="${esc(mentor.slug)}"
+                  title="Preview a photo for ${esc(mentor.name)} (or save to ${esc(mentor.photo)})"
+                >Photo</button>
+              </div>
+              ${creditHtml}
+            </div>
+            <div class="mentor-content">
+              <div class="entry-meta">
+                <span class="entry-tag">${esc(mentor.tag)}</span>
+              </div>
+              <h3 class="mentor-name">${esc(mentor.name)}</h3>
+              <p class="mentor-role">${esc(mentor.role)}</p>
+              <p class="mentor-bio">${esc(mentor.body)}</p>
+            </div>
+          </article>
+        `;
+          })
+          .join("")}
+      </div>
+    `;
+  }
+
+  if (section.layout === "essay" && section.essay) {
+    const paragraphsHtml = section.essay.paragraphs
+      .map((p) => `<p>${esc(p)}</p>`)
+      .join("");
+    const cardsHtml = (section.items || [])
+      .map(
+        (item) => `
+      <article class="entry-card">
+        <div class="entry-meta">
+          ${item.tag ? `<span class="entry-tag">${esc(item.tag)}</span>` : ""}
+        </div>
+        <h3 class="entry-title">${esc(item.title)}</h3>
+        ${item.subtitle ? `<p class="entry-subtitle">${esc(item.subtitle)}</p>` : ""}
+        <p class="entry-body">${esc(item.body)}</p>
+      </article>
+    `
+      )
+      .join("");
+
+    return `
+      <article class="essay-panel">
+        <h3 class="essay-headline">${esc(section.essay.headline)}</h3>
+        <div class="essay-body">
+          ${paragraphsHtml}
+        </div>
+        ${
+          section.essay.callout
+            ? `<div class="essay-callout">${esc(section.essay.callout)}</div>`
+            : ""
+        }
+      </article>
+      ${cardsHtml ? `<div class="cards-grid">${cardsHtml}</div>` : ""}
+    `;
+  }
+
+  if (section.layout === "synonyms") {
+    return `
+      <div class="cards-grid cards-grid--two">
+        ${section.items
+          .map(
+            (item) => `
+          <article class="synonym-card">
+            <div class="synonym-pair">
+              <span class="synonym-word">${esc(item.wordA)}</span>
+              <span class="synonym-sep">vs.</span>
+              <span class="synonym-word">${esc(item.wordB)}</span>
+            </div>
+            <p class="entry-body">${esc(item.body)}</p>
+          </article>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  if (section.layout === "quotes") {
+    return `
+      <div class="cards-grid cards-grid--two">
+        ${section.items
+          .map(
+            (item) => `
+          <article class="quote-card">
+            <blockquote class="quote-text">&ldquo;${esc(item.quote)}&rdquo;</blockquote>
+            <div class="quote-author">&mdash; ${esc(item.author)}</div>
+            ${item.note ? `<p class="quote-note">${esc(item.note)}</p>` : ""}
+          </article>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  const gridClass =
+    section.layout === "two-col" ? "cards-grid cards-grid--two" : "cards-grid";
+
+  return `
+    <div class="${gridClass}">
+      ${section.items
+        .map(
+          (item) => `
+        <article class="entry-card">
+          <div class="entry-meta">
+            ${item.tag ? `<span class="entry-tag">${esc(item.tag)}</span>` : ""}
+            ${item.num ? `<span class="entry-num">${esc(item.num)}</span>` : ""}
+          </div>
+          <h3 class="entry-title">${esc(item.title)}</h3>
+          ${item.subtitle ? `<p class="entry-subtitle">${esc(item.subtitle)}</p>` : ""}
+          <p class="entry-body">${esc(item.body)}</p>
+        </article>
+      `
+        )
+        .join("")}
+    </div>
+  `;
+}
+
+function renderPillar(pillarId, activeSectionId) {
+  const pillar = PILLARS[pillarId];
+
+  const subnav = `
+    <div class="subnav" role="tablist" aria-label="${esc(pillar.title)} sections">
+      <a href="#${pillar.id}" class="subnav-pill ${!activeSectionId ? "is-active" : ""}">
+        All ${esc(pillar.title)}
+      </a>
+      ${pillar.sections
+        .map(
+          (s) => `
+        <a
+          href="#${pillar.id}/${s.id}"
+          class="subnav-pill ${activeSectionId === s.id ? "is-active" : ""}"
+        >${esc(s.title)}</a>
+      `
+        )
+        .join("")}
+    </div>
+  `;
+
+  const visibleSections = activeSectionId
+    ? pillar.sections.filter((s) => s.id === activeSectionId)
+    : pillar.sections;
+
+  const sectionsHtml = visibleSections
+    .map(
+      (section) => `
+      <section class="topic-section" id="section-${section.id}">
+        <div class="topic-header">
+          <div>
+            <p class="topic-kicker">${esc(pillar.title)} // 0${
+              pillar.sections.findIndex((s) => s.id === section.id) + 1
+            }</p>
+            <h2 class="topic-title">${esc(section.title)}</h2>
+          </div>
+          <p class="topic-desc">${esc(section.description)}</p>
+        </div>
+        ${renderProvenanceBadge(section.authoredBy)}
+        ${renderSectionBody(section)}
+      </section>
+    `
+    )
+    .join("");
+
+  return `
+    <div class="view-enter">
+      <header class="pillar-header">
+        <p class="eyebrow">Pillar ${pillar.index}</p>
+        <h1 class="pillar-title">${esc(pillar.title)}</h1>
+        <p class="pillar-intro">${esc(pillar.intro)}</p>
+        ${subnav}
+      </header>
+
+      <div class="pillar-sections">
+        ${sectionsHtml}
+      </div>
+    </div>
+  `;
+}
+
+function bindHomeInteractions() {
+  const uploadBtn = document.getElementById("uploadPhotoBtn");
+  const changeBtn = document.getElementById("changePhotoBtn");
+  const frame = document.getElementById("portraitFrame");
+
+  uploadBtn?.addEventListener("click", () => {
+    activeUploadTarget = { type: "hero", slug: null };
+    photoUploadInput.click();
+  });
+  changeBtn?.addEventListener("click", () => {
+    activeUploadTarget = { type: "hero", slug: null };
+    photoUploadInput.click();
+  });
+
+  if (frame) {
+    frame.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      frame.classList.add("is-dragover");
+    });
+    frame.addEventListener("dragleave", () => {
+      frame.classList.remove("is-dragover");
+    });
+    frame.addEventListener("drop", (e) => {
+      e.preventDefault();
+      frame.classList.remove("is-dragover");
+      activeUploadTarget = { type: "hero", slug: null };
+      const file = e.dataTransfer?.files?.[0];
+      handlePhotoFile(file);
+    });
+  }
+}
+
+function bindMentorInteractions() {
+  document.querySelectorAll(".mentor-photo").forEach((img) => {
+    img.addEventListener("error", () => {
+      const wrap = img.parentElement;
+      if (!wrap) return;
+      const initials = document.createElement("span");
+      initials.className = "mentor-initials";
+      initials.textContent = img.dataset.initials || "";
+      img.replaceWith(initials);
+    });
+  });
+
+  document.querySelectorAll("[data-upload-mentor]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeUploadTarget = {
+        type: "mentor",
+        slug: btn.dataset.uploadMentor,
+      };
+      photoUploadInput.click();
+    });
+  });
+}
+
+function render() {
+  const { tab, section } = getRoute();
+  updateNavAndTheme(tab);
+
+  if (tab === "home") {
+    appEl.innerHTML = renderHome();
+    bindHomeInteractions();
+  } else {
+    appEl.innerHTML = renderPillar(tab, section);
+    bindMentorInteractions();
+  }
+
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+/* ==========================================================================
+   Boot
+   ========================================================================== */
+
+initHudMode();
+window.addEventListener("hashchange", render);
+
+resolvePortrait().then(() => {
+  render();
+});

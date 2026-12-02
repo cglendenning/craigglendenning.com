@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-hud="full" data-pillar="home">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Craig Glendenning</title>
+  <meta name="description" content="Craig Glendenning — Mind, Body, and Spirit." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050B14' stroke='%2300E5FF' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='600' font-size='25' fill='%2300E5FF'%3ECG%3C/text%3E%3C/svg%3E" />
+
+  <!-- Ultra-readable Open Sans + Sleek HUD Display & Telemetry Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div class="hud-grid" aria-hidden="true"></div>
+  <div class="site-ambient" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand" data-nav="home" aria-label="Craig Glendenning Home">
+        <span class="brand-monogram" aria-hidden="true">CG</span>
+        <span class="brand-text">
+          <span class="brand-name">Craig Glendenning</span>
+          <span class="brand-sub">SYS // PERSONAL HUD</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#home" class="nav-tab" data-tab="home">Home</a>
+        <a href="#mind" class="nav-tab" data-tab="mind">Mind</a>
+        <a href="#body" class="nav-tab" data-tab="body">Body</a>
+        <a href="#spirit" class="nav-tab" data-tab="spirit">Spirit</a>
+      </nav>
+
+      <button
+        type="button"
+        class="hud-toggle"
+        id="hudToggle"
+        aria-label="Toggle HUD glow intensity"
+        title="Toggle Full HUD / Stealth mode"
+      >
+        <span class="hud-dot" aria-hidden="true"></span>
+        <span class="hud-toggle-label" id="hudToggleLabel">HUD</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="app" class="main-container" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copy">
+        <span class="footer-dot" aria-hidden="true"></span>
+        &copy; <span id="footerYear"></span> Craig Glendenning &middot; craigglendenning.com
+      </p>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="#mind">Mind</a>
+        <span aria-hidden="true">/</span>
+        <a href="#body">Body</a>
+        <span aria-hidden="true">/</span>
+        <a href="#spirit">Spirit</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hidden file input for live in-browser portrait preview -->
+  <input type="file" id="photoUploadInput" accept="image/*" hidden />
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
