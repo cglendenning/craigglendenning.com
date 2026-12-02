@@ -229,9 +229,10 @@ function renderSectionBody(section) {
               ? `
               <div class="resource-links-row">
                 ${row.links
-                  .map(
-                    (lnk) =>
-                      `<a href="${esc(lnk.url)}" target="_blank" rel="noopener noreferrer" class="resource-link">${esc(lnk.label)} <span aria-hidden="true">&#8599;</span></a>`
+                  .map((lnk) =>
+                    lnk.download
+                      ? `<a href="${esc(lnk.url)}" download="${esc(lnk.download)}" class="resource-link">${esc(lnk.label)} <span aria-hidden="true">&#8595;</span></a>`
+                      : `<a href="${esc(lnk.url)}" target="_blank" rel="noopener noreferrer" class="resource-link">${esc(lnk.label)} <span aria-hidden="true">&#8599;</span></a>`
                   )
                   .join("")}
               </div>

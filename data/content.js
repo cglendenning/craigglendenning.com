@@ -30,7 +30,7 @@ export const SITE = {
   heroSummary: [
     {
       label: "Mind",
-      text: "Here you'll find the Mentors who have deeply shaped my perspective across psychology, awakening, courage, metabolic science, consciousness, and entrepreneurship; the Mental Models I return to for clear reasoning; my view on Technology — where AI turns our native language into the highest layer of abstraction for building; my personality Profiles (Myers-Briggs, DISC, and Love Languages); and personal Interests like specialty coffee.",
+      text: "Here you'll find the Mentors who have deeply shaped my perspective across psychology, awakening, courage, metabolic science, consciousness, and entrepreneurship; the Mental Models I return to for clear reasoning; my view on Technology — where AI turns our native language into the highest layer of abstraction for building; my personality Profiles (Myers-Briggs, DISC, Love Languages, and Kolbe); and personal Interests like specialty coffee.",
     },
     {
       label: "Body",
@@ -544,28 +544,71 @@ export const PILLARS = {
           {
             id: "love-languages",
             title: "Love Languages",
-            teaser: "How connection, care, and appreciation are best given and received.",
+            teaser: "Primary: Words of Affirmation (37%) — plus Acts of Service (27%), Quality Time (23%), Physical Touch (13%), Receiving Gifts (0%).",
             paragraphs: [
-              "Gary Chapman's Five Love Languages — Quality Time, Words of Affirmation, Acts of Service, Physical Touch, and Receiving Gifts — offer a simple lens for understanding why two people who genuinely care for each other can still miss each other emotionally.",
-              "Knowing your own primary love languages — and paying attention to the ones that resonate most deeply with the people you love — turns care from guesswork into deliberate, meaningful connection.",
+              "My primary Love Language is Words of Affirmation (37%). Actions don't always speak louder than words — unsolicited compliments, encouragement, and hearing not only 'I love you' but the reasons behind it are deeply life-giving, while careless insults cut deep and aren't easily forgotten.",
+              "The full breakdown reflects how I experience care and connection across all five languages: Words of Affirmation (37%), Acts of Service (27%), Quality Time (23%), Physical Touch (13%), and Receiving Gifts (0%).",
             ],
             highlights: [
               {
-                label: "Framework",
-                value: "Five Love Languages",
-                detail: "Words · Time · Service · Touch · Gifts",
+                label: "Primary · 37%",
+                value: "Words of Affirmation",
+                detail: "Encouragement & sincere appreciation",
               },
               {
-                label: "Purpose",
-                value: "Relational Clarity",
-                detail: "Giving care in the way it's truly felt",
+                label: "Secondary · 27% / 23%",
+                value: "Service & Quality Time",
+                detail: "Acts of Service · Quality Time",
               },
               {
-                label: "Status",
-                value: "Ready for Details",
-                detail: "Add your top languages anytime",
+                label: "Lower · 13% / 0%",
+                value: "Touch & Gifts",
+                detail: "Physical Touch · Receiving Gifts",
               },
             ],
+            image: {
+              path: "assets/love-languages.jpg",
+              initials: "LL",
+              caption: "Love Languages profile breakdown — Primary: Words of Affirmation (37%).",
+            },
+          },
+          {
+            id: "kolbe",
+            title: "Kolbe",
+            teaser: "MO 6-7-2-6 — Explain (6), Systematize (7), Stabilize (2), Restore (6).",
+            paragraphs: [
+              "My Kolbe A Index Modus Operandi is 6-7-2-6 — describing how I naturally take action and solve problems when free to operate instinctively. Led by Follow Thru (7 · Systematize), my mind works like a reference book with an index: designing sequential systems, coordinating variables, categorizing information, and seeking closure before moving on.",
+              "Paired with Fact Finder (6 · Explain), Implementor (6 · Restore), and Quick Start (2 · Stabilize), my instinctive strength is verifying facts without getting lost in trivia, protecting and upgrading tangible systems with good tools, and removing unknowns so chaos doesn't derail what matters. The key multiplier for a 6-7-2-6 is committing to very little so conative energy stays protected for top priorities, trusting instincts about what might go wrong to build work-arounds early, and self-provoking into necessary action.",
+            ],
+            highlights: [
+              {
+                label: "Lead Instinct · 7",
+                value: "Follow Thru (Systematize)",
+                detail: "Sequence, classify, coordinate & codify",
+              },
+              {
+                label: "Balanced · 6 / 6",
+                value: "Fact Finder & Implementor",
+                detail: "Explain (6) · Restore & upgrade (6)",
+              },
+              {
+                label: "Anchor · 2",
+                value: "Quick Start (Stabilize)",
+                detail: "Avoid chaos, remove unknowns, anchor",
+              },
+            ],
+            links: [
+              {
+                label: "Download Full Kolbe Report (PDF)",
+                url: "assets/Kolbe.pdf",
+                download: "Kolbe.pdf",
+              },
+            ],
+            image: {
+              path: "assets/kolbe-profile.jpg",
+              initials: "6726",
+              caption: "Kolbe A Index 6-7-2-6 — Conative strengths, bar chart, time, and energy breakdown.",
+            },
           },
         ],
       },
