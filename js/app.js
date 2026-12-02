@@ -314,6 +314,48 @@ function renderSectionBody(section) {
       )
       .join("");
 
+    let experimentHtml = "";
+    if (section.experimentPhoto) {
+      const exp = section.experimentPhoto;
+      const cachedExp = localStorage.getItem(FEATURE_PHOTO_PREFIX + exp.slug);
+      const expSrc = cachedExp || exp.path;
+      const expParagraphs = (exp.paragraphs || [])
+        .map((p) => `<p>${esc(p)}</p>`)
+        .join("");
+      experimentHtml = `
+        <div class="feature-split" style="margin-bottom: 24px;">
+          <figure class="feature-photo-card">
+            <div class="feature-photo-frame" data-feature-frame="${esc(exp.slug)}">
+              <img
+                src="${esc(expSrc)}"
+                alt="${esc(exp.caption)}"
+                class="feature-photo-img"
+                data-feature-slug="${esc(exp.slug)}"
+                data-feature-path="${esc(exp.path)}"
+                data-feature-initials="${esc(exp.initials || "AI")}"
+              />
+              <button
+                type="button"
+                class="portrait-overlay-btn"
+                data-upload-feature="${esc(exp.slug)}"
+              >Change photo</button>
+            </div>
+            <figcaption class="feature-photo-caption">${esc(exp.caption)}</figcaption>
+          </figure>
+
+          <article class="essay-panel" style="margin-bottom: 0;">
+            <div class="entry-meta" style="margin-bottom: 12px;">
+              <span class="entry-tag">${esc(exp.tag)}</span>
+            </div>
+            <h3 class="essay-headline">${esc(exp.title)}</h3>
+            <div class="essay-body">
+              ${expParagraphs}
+            </div>
+          </article>
+        </div>
+      `;
+    }
+
     return `
       <article class="essay-panel">
         <h3 class="essay-headline">${esc(section.essay.headline)}</h3>
@@ -326,6 +368,7 @@ function renderSectionBody(section) {
             : ""
         }
       </article>
+      ${experimentHtml}
       ${cardsHtml ? `<div class="cards-grid">${cardsHtml}</div>` : ""}
     `;
   }

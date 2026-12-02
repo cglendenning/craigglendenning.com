@@ -318,6 +318,19 @@ export const PILLARS = {
           callout:
             "This leap forward is not a degradation of capability — it is a radical expansion of capability.",
         },
+        experimentPhoto: {
+          slug: "stable-diffusion-bunny",
+          initials: "SD",
+          path: "assets/stable-diffusion-bunny.jpg",
+          tag: "Early AI Experiment",
+          title: "The Multi-Headed Bunny",
+          caption:
+            "Prompt: \"a photorealistic image of a cute bunny\" — generated running Stable Diffusion locally from Hugging Face.",
+          paragraphs: [
+            "This multi-headed bunny came from downloading Stable Diffusion from Hugging Face and running local inference on my own machine. My prompt was simple: \"a photorealistic image of a cute bunny.\"",
+            "It's a funny reminder of just how far and how fast this field has moved — and just how much compute, scale, and engineering goes into today's frontier models compared to those early local experiments.",
+          ],
+        },
         items: [
           {
             tag: "Philosophy",
