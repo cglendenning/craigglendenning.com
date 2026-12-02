@@ -280,13 +280,40 @@ export const PILLARS = {
         authoredBy: "ai",
         description:
           "Reusable frameworks for thinking clearly under uncertainty, aligning behavior with goals, and spotting leverage.",
-        items: [
-          {
-            num: "01",
-            tag: "Behavior & Goals",
-            title: "Emotions Are an Output, Not an Input",
-            body: "Acknowledge that emotions are an output. When we treat emotions as an input, they can pull our behavior out of alignment with what we truly want. Behavior is what moves the needle: start with clearly defined goals, then identify and engage in the specific behaviors required to move toward them.",
+        featuredModel: {
+          tag: "Mental Model · 01",
+          title: "Emotions Are an Output, Not an Input",
+          book: {
+            kicker: "Companion Book",
+            title: "The 7 Habits of Highly Effective People",
+            author: "Stephen R. Covey",
+            principle: "Begin with the End in Mind",
+            caption:
+              "Inspired by Stephen R. Covey's The 7 Habits of Highly Effective People.",
           },
+          paragraphs: [
+            "It is vital to acknowledge that emotions are an output. Emotions are naturally going to happen throughout any meaningful process — the danger comes when we begin using emotions as an input, letting them steer our behavior out of alignment with what we really want.",
+            "Behavior is what matters. First, establish clearly defined goals — as Stephen Covey teaches in The 7 Habits of Highly Effective People, begin with the end in mind. Then identify the specific behaviors required to move toward that goal, and let your emotions simply be what they are without turning them into the driver of your actions.",
+          ],
+          highlights: [
+            {
+              label: "Core Shift",
+              value: "Output, Not Input",
+              detail: "Feel emotions without letting them steer",
+            },
+            {
+              label: "Anchor",
+              value: "End in Mind",
+              detail: "Clearly defined goals first",
+            },
+            {
+              label: "Execution",
+              value: "Aligned Behavior",
+              detail: "Act on what moves toward the goal",
+            },
+          ],
+        },
+        items: [
           {
             num: "02",
             tag: "Reasoning",

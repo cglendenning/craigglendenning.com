@@ -1069,6 +1069,82 @@ html[data-hud="stealth"] .hud-dot {
   color: var(--ink-muted);
 }
 
+/* Stylized Hardcover Book Visual (Copyright-Safe Editorial Graphic) */
+.book-cover-card {
+  background: var(--bg-surface);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.book-cover {
+  width: 210px;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px 14px 14px 6px;
+  background:
+    linear-gradient(90deg, rgba(0, 229, 255, 0.22) 0%, rgba(0, 229, 255, 0.04) 7%, transparent 11%),
+    linear-gradient(155deg, #0b1c33 0%, #050d1a 55%, #071929 100%);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 10px 0 18px rgba(0, 0, 0, 0.55),
+    0 16px 36px rgba(0, 0, 0, 0.6),
+    0 0 28px rgba(0, 229, 255, 0.16);
+  padding: 22px 20px 20px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.book-cover-kicker {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.book-cover-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--ink);
+  margin: 0;
+}
+
+.book-cover-rule {
+  width: 40px;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  margin: 12px 0;
+}
+
+.book-cover-principle {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--accent-bright);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.book-cover-author {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
 @media (max-width: 860px) {
   .feature-split {
     grid-template-columns: 1fr;

@@ -608,7 +608,60 @@ function renderSectionBody(section) {
   const gridClass =
     section.layout === "two-col" ? "cards-grid cards-grid--two" : "cards-grid";
 
+  let featuredModelHtml = "";
+  if (section.featuredModel) {
+    const fm = section.featuredModel;
+    const book = fm.book;
+    const paragraphsHtml = (fm.paragraphs || [])
+      .map((p) => `<p>${esc(p)}</p>`)
+      .join("");
+    const highlightsHtml = (fm.highlights || [])
+      .map(
+        (h) => `
+        <div class="rig-spec">
+          <span class="rig-spec-label">${esc(h.label)}</span>
+          <span class="rig-spec-value">${esc(h.value)}</span>
+          <span class="rig-spec-detail">${esc(h.detail)}</span>
+        </div>
+      `
+      )
+      .join("");
+
+    featuredModelHtml = `
+      <div class="feature-split" style="margin-bottom: 24px;">
+        <figure class="book-cover-card">
+          <div class="book-cover" role="img" aria-label="${esc(book.title)} by ${esc(book.author)}">
+            <div>
+              <span class="book-cover-kicker">${esc(book.kicker)}</span>
+              <div class="book-cover-rule"></div>
+              <h4 class="book-cover-title">${esc(book.title)}</h4>
+            </div>
+            <div>
+              <p class="book-cover-principle">&ldquo;${esc(book.principle)}&rdquo;</p>
+              <div class="book-cover-author">${esc(book.author)}</div>
+            </div>
+          </div>
+          <figcaption class="feature-photo-caption" style="text-align: center;">${esc(book.caption)}</figcaption>
+        </figure>
+
+        <article class="essay-panel" style="margin-bottom: 0;">
+          <div class="entry-meta" style="margin-bottom: 12px;">
+            <span class="entry-tag">${esc(fm.tag)}</span>
+          </div>
+          <h3 class="essay-headline">${esc(fm.title)}</h3>
+          <div class="essay-body">
+            ${paragraphsHtml}
+          </div>
+          <div class="rig-specs">
+            ${highlightsHtml}
+          </div>
+        </article>
+      </div>
+    `;
+  }
+
   return `
+    ${featuredModelHtml}
     <div class="${gridClass}">
       ${section.items
         .map(
