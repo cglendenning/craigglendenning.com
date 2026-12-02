@@ -659,6 +659,28 @@ button {
   box-shadow: 0 0 24px rgba(0, 229, 255, 0.1);
 }
 
+.resource-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  transition: box-shadow 0.25s var(--ease-out), background-color 0.25s, transform 0.2s;
+}
+
+.resource-link:hover {
+  background: rgba(0, 229, 255, 0.18);
+  box-shadow: 0 0 22px rgba(0, 229, 255, 0.28);
+  transform: translateY(-1px);
+}
+
 /* Feature Photo + Story Split */
 .feature-split {
   display: grid;

@@ -276,7 +276,12 @@ export const PILLARS = {
             slug: "greg-glassman",
             initials: "GG",
             photo: "assets/mentors/greg-glassman.jpg",
-            credit: null,
+            photoPosition: "49% 38%",
+            credit: {
+              license: "CC BY-NC-ND 2.0",
+              artist: "Flickr",
+              url: "https://www.flickr.com/photos/31919728@N03/3294682251",
+            },
             tag: "Science of Fitness",
             name: "Greg Glassman",
             role: "Founder of CrossFit",
@@ -511,7 +516,7 @@ export const PILLARS = {
         layout: "profile",
         authoredBy: "ai",
         description:
-          "Constantly varied functional training, Hero WODs like Murph, and the community at CrossFit La Verne.",
+          "120 pounds lost, chasing metabolic distress, Murph at CrossFit La Verne, and Greg Glassman's seminal definition of fitness.",
         featurePhoto: {
           slug: "crossfit-murph",
           initials: "CF",
@@ -519,28 +524,32 @@ export const PILLARS = {
           caption: "Taken right after completing Murph at CrossFit La Verne.",
         },
         overview: {
-          tag: "CrossFit La Verne · Murph",
-          title: "Hard Things Are Built Together",
+          title: "120 Pounds Lost & Chasing Metabolic Distress",
           paragraphs: [
-            "This photo was taken right after finishing Murph at CrossFit La Verne — one of the toughest and most meaningful benchmarks in CrossFit.",
-            "CrossFit is genuinely hard. Pushing through moments like Murph is only sustainable when you have a strong network of people around you — coaches, training partners, and a community that shows up, suffers together, and pulls the best out of you.",
+            "I lost 120 pounds doing CrossFit. When I first started, I couldn't even run 400 meters — I didn't even know what 400 meters was. CrossFit quickly showed me that real fitness means intentionally chasing metabolic distress.",
+            "This photo was taken right after finishing Murph at CrossFit La Verne. CrossFit is genuinely hard, and pushing through workouts like Murph is only sustainable when you have a strong network of coaches and training partners pushing alongside you.",
+            "Greg Glassman's seminal CrossFit Journal work, \"What Is Fitness?\", remains just as powerful today as the day it was written — truly complete in its creation.",
           ],
+          link: {
+            label: "Read Greg Glassman's \"What Is Fitness?\" in the CrossFit Journal",
+            url: "https://www.crossfit.com/essentials/what-is-fitness",
+          },
         },
         highlights: [
           {
+            label: "Transformation",
+            value: "120 lbs Lost",
+            detail: "From zero 400m runs to Murph",
+          },
+          {
             label: "Gym",
             value: "CrossFit La Verne",
-            detail: "Community & daily training",
+            detail: "Community & network",
           },
           {
-            label: "Benchmark",
-            value: "Murph",
-            detail: "1 mi · 100 · 200 · 300 · 1 mi",
-          },
-          {
-            label: "Foundation",
-            value: "Network & Grit",
-            detail: "Doing hard things together",
+            label: "Core Principle",
+            value: "Metabolic Distress",
+            detail: "Defined & measurable fitness",
           },
         ],
       },

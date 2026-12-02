@@ -320,6 +320,11 @@ function renderSectionBody(section) {
           <div class="essay-body">
             ${mainParagraphs}
           </div>
+          ${
+            mainBlock.link
+              ? `<a href="${esc(mainBlock.link.url)}" target="_blank" rel="noopener noreferrer" class="resource-link">${esc(mainBlock.link.label)} <span aria-hidden="true">&#8599;</span></a>`
+              : ""
+          }
           <div class="rig-specs">
             ${specsHtml}
           </div>
@@ -460,18 +465,16 @@ function renderSectionBody(section) {
 
 function renderPillar(pillarId, activeSectionId) {
   const pillar = PILLARS[pillarId];
+  const currentSectionId = activeSectionId || pillar.sections[0]?.id;
 
   const subnav = `
     <div class="subnav" role="tablist" aria-label="${esc(pillar.title)} sections">
-      <a href="#${pillar.id}" class="subnav-pill ${!activeSectionId ? "is-active" : ""}">
-        All ${esc(pillar.title)}
-      </a>
       ${pillar.sections
         .map(
           (s) => `
         <a
           href="#${pillar.id}/${s.id}"
-          class="subnav-pill ${activeSectionId === s.id ? "is-active" : ""}"
+          class="subnav-pill ${currentSectionId === s.id ? "is-active" : ""}"
         >${esc(s.title)}</a>
       `
         )
@@ -479,9 +482,9 @@ function renderPillar(pillarId, activeSectionId) {
     </div>
   `;
 
-  const visibleSections = activeSectionId
-    ? pillar.sections.filter((s) => s.id === activeSectionId)
-    : pillar.sections;
+  const visibleSections = pillar.sections.filter(
+    (s) => s.id === currentSectionId
+  );
 
   const sectionsHtml = visibleSections
     .map(
