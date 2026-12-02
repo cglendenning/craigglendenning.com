@@ -293,6 +293,17 @@ export const PILLARS = {
             body: "Tad Hargrave showed me that marketing does not need to feel gross or manipulative. When your goal is simply to stay curious and ask an honest question — are we actually a fit? — it creates a completely different frame of thinking than \"I need to close the sale,\" turning marketing into a grounded, respectful conversation built on truth rather than pressure.",
           },
         ],
+        closingFeature: {
+          photo: "assets/mentors-brandon-turner-summit.jpg",
+          initials: "BLT",
+          title: "With Brandon Turner — Better Life Tribe Summit, Las Vegas",
+          caption:
+            "With mentor Brandon Turner at the Better Life Tribe Summit in Las Vegas.",
+          paragraphs: [
+            "Taken with one of my mentors, Brandon Turner, at the Better Life Tribe Summit in Las Vegas.",
+            "That summit was truly transformational — being in a room surrounded by so many vibrant entrepreneurs elevated my thinking, energy, and sense of what is possible.",
+          ],
+        },
       },
       {
         id: "mental-models",
@@ -727,32 +738,20 @@ export const PILLARS = {
       {
         id: "synonyms",
         title: "Synonyms",
-        layout: "synonyms",
+        layout: "essay",
         authoredBy: "ai",
         description:
-          "Words that look similar on the surface, yet open entirely different ways of seeing and feeling.",
-        items: [
-          {
-            wordA: "Stillness",
-            wordB: "Silence",
-            body: "Silence is the absence of noise; stillness is an inner steadiness you can carry right into the middle of a loud room.",
-          },
-          {
-            wordA: "Discipline",
-            wordB: "Devotion",
-            body: "Discipline gets you started through willpower; devotion keeps you returning because the practice itself matters.",
-          },
-          {
-            wordA: "Listening",
-            wordB: "Hearing",
-            body: "Hearing registers sound; listening makes space for another person to be genuinely understood.",
-          },
-          {
-            wordA: "Contentment",
-            wordB: "Complacency",
-            body: "Complacency stops caring; contentment acts with full energy without tying peace of mind to the outcome.",
-          },
-        ],
+          "Many words across traditions and languages, all pointing toward the exact same reality.",
+        essay: {
+          headline: "Many Words for the Same Thing",
+          paragraphs: [
+            "We use many different words to describe the exact same thing — Spirit, Soul, Awareness, Presence, Consciousness, Being.",
+            "Different traditions, teachers, and languages dress this reality in different vocabulary, which can make it sound like people are talking about competing ideas when they are really pointing at the very same quiet essence underneath thought and form.",
+            "When you hear words like spirit, soul, and awareness as synonyms pointing to one shared truth, the friction between labels dissolves — leaving direct experience rather than debate over terminology.",
+          ],
+          callout: "Spirit · Soul · Awareness — different words, one shared reality.",
+        },
+        items: [],
       },
       {
         id: "philosophy",

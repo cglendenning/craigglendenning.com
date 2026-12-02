@@ -174,7 +174,36 @@ function renderProfileCards(list) {
 
 function renderSectionBody(section) {
   if (section.layout === "mentors") {
-    return renderProfileCards(section.items);
+    let closingHtml = "";
+    if (section.closingFeature) {
+      const cf = section.closingFeature;
+      const cfParagraphs = (cf.paragraphs || [])
+        .map((p) => `<p>${esc(p)}</p>`)
+        .join("");
+      closingHtml = `
+        <div class="feature-split" style="margin-top: 36px; margin-bottom: 0;">
+          <figure class="feature-photo-card">
+            <div class="feature-photo-frame">
+              <img
+                src="${esc(cf.photo)}"
+                alt="${esc(cf.caption)}"
+                class="feature-photo-img"
+                data-fallback-initials="${esc(cf.initials || "CG")}"
+              />
+            </div>
+            <figcaption class="feature-photo-caption">${esc(cf.caption)}</figcaption>
+          </figure>
+
+          <article class="essay-panel" style="margin-bottom: 0;">
+            <h3 class="essay-headline">${esc(cf.title)}</h3>
+            <div class="essay-body">
+              ${cfParagraphs}
+            </div>
+          </article>
+        </div>
+      `;
+    }
+    return renderProfileCards(section.items) + closingHtml;
   }
 
   if (section.layout === "accordion" && section.rows) {
