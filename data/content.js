@@ -30,7 +30,7 @@ export const SITE = {
   heroSummary: [
     {
       label: "Mind",
-      text: "Here you'll find the Mentors who have deeply shaped my perspective across psychology, awakening, courage, metabolic science, consciousness, and entrepreneurship; the Mental Models I return to for clear reasoning; my view on Technology — where AI turns our native language into the highest layer of abstraction for building; my INFJ Myers-Briggs personality profile and its dark side; and personal Interests like specialty coffee.",
+      text: "Here you'll find the Mentors who have deeply shaped my perspective across psychology, awakening, courage, metabolic science, consciousness, and entrepreneurship; the Mental Models I return to for clear reasoning; my view on Technology — where AI turns our native language into the highest layer of abstraction for building; my personality Profiles (Myers-Briggs, DISC, and Love Languages); and personal Interests like specialty coffee.",
     },
     {
       label: "Body",
@@ -477,41 +477,95 @@ export const PILLARS = {
         ],
       },
       {
-        id: "personality",
-        title: "INFJ Profile",
-        layout: "profile",
+        id: "profiles",
+        title: "Profiles",
+        layout: "accordion",
         authoredBy: "ai",
         description:
-          "My Myers-Briggs personality profile (INFJ) — understanding both the strengths and the shadow side.",
-        featurePhoto: {
-          slug: "infj-dark-side",
-          initials: "INFJ",
-          path: "assets/infj-dark-side.jpg",
-          caption: "The Dark Side of the INFJ — knowing your shadow is part of mastering your mind.",
-        },
-        overview: {
-          tag: "Myers-Briggs · INFJ",
-          title: "INFJ — Strengths & The Dark Side",
-          paragraphs: [
-            "My Myers-Briggs personality profile is INFJ — driven by deep pattern recognition, empathy, quiet conviction, and a pull toward meaning and authenticity over surface-level noise.",
-            "Self-awareness isn't complete if you only celebrate the flattering half of a profile. Paying attention to the dark side of the INFJ keeps blind spots visible before they run the show: relentless perfectionism, absorbing other people's emotional weight, getting caught in overthinking loops, idealizing people or outcomes, and retreating into quiet detachment — the classic INFJ 'door slam' — when pushed past exhaustion.",
-          ],
-        },
-        highlights: [
+          "Self-awareness frameworks — looking honestly at both the light side and the dark side of how I'm wired.",
+        rows: [
           {
-            label: "Core Drive",
-            value: "Depth & Meaning",
-            detail: "Intuition, empathy, long-range vision",
+            id: "myers-briggs",
+            title: "Myers-Briggs",
+            teaser: "INFJ — strengths and the dark side.",
+            paragraphs: [
+              "My Myers-Briggs personality profile is INFJ — driven by deep pattern recognition, empathy, quiet conviction, and a pull toward meaning and authenticity over surface-level noise.",
+              "Self-awareness isn't complete if you only celebrate the flattering half of a profile. Paying attention to the dark side of the INFJ keeps blind spots visible before they run the show: relentless perfectionism, absorbing other people's emotional weight, getting caught in overthinking loops (Ni-Ti), over-idealizing people or outcomes, and retreating into quiet detachment — the classic INFJ 'door slam' — when pushed past exhaustion.",
+            ],
+            highlights: [
+              {
+                label: "Profile",
+                value: "INFJ",
+                detail: "Intuition, empathy & meaning",
+              },
+              {
+                label: "Shadow Pattern",
+                value: "Overthinking & Burnout",
+                detail: "People-pleasing & Ni-Ti loops",
+              },
+              {
+                label: "Defense",
+                value: "Quiet Detachment",
+                detail: "Withdrawal under exhaustion",
+              },
+            ],
+            image: {
+              path: "assets/infj-dark-side.jpg",
+              initials: "INFJ",
+              caption: "The Dark Side of the INFJ — knowing your shadow is part of mastering your mind.",
+            },
           },
           {
-            label: "Shadow Pattern",
-            value: "Perfectionism",
-            detail: "Over-idealization & Ni-Ti loops",
+            id: "disc",
+            title: "DISC",
+            teaser: "Objective Thinker — the light side and the dark side.",
+            paragraphs: [
+              "Light Side: As a DISC Objective Thinker (high Conscientiousness), I naturally bring analytical rigor, calm objectivity under pressure, and a deep commitment to accuracy and truth. Objective Thinkers excel at cutting through hype, spotting structural flaws early, asking incisive questions, and designing methodical, high-standard solutions built on facts rather than wishful thinking.",
+              "Dark Side: Left unchecked, those exact same strengths can tip into over-analysis and analysis paralysis, perfectionistic hesitation, or appearing emotionally detached and overly critical when prioritizing logic over people's feelings. Recognizing the shadow side means knowing when 'good enough to ship' beats endless refinement — and remembering to lead with warmth alongside precision.",
+            ],
+            highlights: [
+              {
+                label: "Profile",
+                value: "Objective Thinker",
+                detail: "Analytical · Principled · Calm",
+              },
+              {
+                label: "Light Side",
+                value: "Clarity & Rigor",
+                detail: "Fact-based, high-standard execution",
+              },
+              {
+                label: "Dark Side",
+                value: "Analysis Paralysis",
+                detail: "Detachment & perfectionism",
+              },
+            ],
           },
           {
-            label: "Defense Mechanism",
-            value: "The Door Slam",
-            detail: "Quiet withdrawal under burnout",
+            id: "love-languages",
+            title: "Love Languages",
+            teaser: "How connection, care, and appreciation are best given and received.",
+            paragraphs: [
+              "Gary Chapman's Five Love Languages — Quality Time, Words of Affirmation, Acts of Service, Physical Touch, and Receiving Gifts — offer a simple lens for understanding why two people who genuinely care for each other can still miss each other emotionally.",
+              "Knowing your own primary love languages — and paying attention to the ones that resonate most deeply with the people you love — turns care from guesswork into deliberate, meaningful connection.",
+            ],
+            highlights: [
+              {
+                label: "Framework",
+                value: "Five Love Languages",
+                detail: "Words · Time · Service · Touch · Gifts",
+              },
+              {
+                label: "Purpose",
+                value: "Relational Clarity",
+                detail: "Giving care in the way it's truly felt",
+              },
+              {
+                label: "Status",
+                value: "Ready for Details",
+                detail: "Add your top languages anytime",
+              },
+            ],
           },
         ],
       },
