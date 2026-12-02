@@ -330,16 +330,19 @@ function renderSectionBody(section) {
     `;
   }
 
-  if (section.layout === "coffee") {
+  if (section.layout === "coffee" || section.layout === "profile") {
     const photo = section.featurePhoto;
     const cachedFeature = localStorage.getItem(
       FEATURE_PHOTO_PREFIX + photo.slug
     );
     const photoSrc = cachedFeature || photo.path;
-    const roasterParagraphs = (section.roaster?.paragraphs || [])
+    const mainBlock = section.roaster || section.overview;
+    const specs = section.rig || section.highlights || [];
+    const initials = photo.initials || "SF";
+    const mainParagraphs = (mainBlock?.paragraphs || [])
       .map((p) => `<p>${esc(p)}</p>`)
       .join("");
-    const rigHtml = (section.rig || [])
+    const specsHtml = specs
       .map(
         (spec) => `
         <div class="rig-spec">
@@ -351,6 +354,47 @@ function renderSectionBody(section) {
       )
       .join("");
 
+    const station = section.stationPhoto;
+    let stationHtml = "";
+    if (station) {
+      const cachedStation = localStorage.getItem(
+        FEATURE_PHOTO_PREFIX + station.slug
+      );
+      const stationSrc = cachedStation || station.path;
+      stationHtml = `
+        <div class="feature-split" style="margin-top: 24px;">
+          <figure class="feature-photo-card">
+            <div class="feature-photo-frame" data-feature-frame="${esc(station.slug)}">
+              <img
+                src="${esc(stationSrc)}"
+                alt="${esc(station.caption)}"
+                class="feature-photo-img"
+                data-feature-slug="${esc(station.slug)}"
+                data-feature-path="${esc(station.path)}"
+                data-feature-initials="${esc(station.initials || "IMG")}"
+              />
+              <button
+                type="button"
+                class="portrait-overlay-btn"
+                data-upload-feature="${esc(station.slug)}"
+              >Change photo</button>
+            </div>
+            <figcaption class="feature-photo-caption">${esc(station.caption)}</figcaption>
+          </figure>
+
+          <article class="essay-panel" style="margin-bottom: 0;">
+            <div class="entry-meta" style="margin-bottom: 12px;">
+              <span class="entry-tag">Home Setup</span>
+            </div>
+            <h3 class="essay-headline">${esc(station.title)}</h3>
+            <div class="essay-body">
+              <p>${esc(station.caption)}</p>
+            </div>
+          </article>
+        </div>
+      `;
+    }
+
     return `
       <div class="feature-split">
         <figure class="feature-photo-card">
@@ -361,6 +405,7 @@ function renderSectionBody(section) {
               class="feature-photo-img"
               data-feature-slug="${esc(photo.slug)}"
               data-feature-path="${esc(photo.path)}"
+              data-feature-initials="${esc(initials)}"
             />
             <button
               type="button"
@@ -373,17 +418,18 @@ function renderSectionBody(section) {
 
         <article class="essay-panel" style="margin-bottom: 0;">
           <div class="entry-meta" style="margin-bottom: 12px;">
-            <span class="entry-tag">${esc(section.roaster.tag)}</span>
+            <span class="entry-tag">${esc(mainBlock.tag)}</span>
           </div>
-          <h3 class="essay-headline">${esc(section.roaster.title)}</h3>
+          <h3 class="essay-headline">${esc(mainBlock.title)}</h3>
           <div class="essay-body">
-            ${roasterParagraphs}
+            ${mainParagraphs}
           </div>
           <div class="rig-specs">
-            ${rigHtml}
+            ${specsHtml}
           </div>
         </article>
       </div>
+      ${stationHtml}
     `;
   }
 
@@ -571,11 +617,12 @@ function bindMentorInteractions() {
       if (!wrap) return;
       const slug = img.dataset.featureSlug;
       const path = img.dataset.featurePath;
+      const badgeText = img.dataset.featureInitials || "IMG";
       const placeholder = document.createElement("div");
       placeholder.className = "portrait-placeholder";
       placeholder.innerHTML = `
-        <div class="portrait-initials" style="font-size: 20px;">SF</div>
-        <p class="portrait-hint">Save your Santa Fe photo at <code>${esc(path)}</code> or preview it now.</p>
+        <div class="portrait-initials" style="font-size: 18px;">${esc(badgeText)}</div>
+        <p class="portrait-hint">Save photo at <code>${esc(path)}</code> or preview it now.</p>
         <button type="button" class="portrait-upload-btn" data-upload-feature="${esc(slug)}">+ Upload Photo</button>
       `;
       img.replaceWith(placeholder);

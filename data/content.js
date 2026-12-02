@@ -30,7 +30,7 @@ export const SITE = {
   heroSummary: [
     {
       label: "Mind",
-      text: "Here you'll find the Mentors who have deeply shaped my perspective across psychology, awakening, courage, metabolic science, consciousness, and entrepreneurship; the Mental Models I return to for clear reasoning; and my view on Technology — where AI turns our native language into the highest layer of abstraction for building.",
+      text: "Here you'll find the Mentors who have deeply shaped my perspective across psychology, awakening, courage, metabolic science, consciousness, and entrepreneurship; the Mental Models I return to for clear reasoning; my view on Technology — where AI turns our native language into the highest layer of abstraction for building; and my INFJ Myers-Briggs personality profile, including an honest look at its dark side.",
     },
     {
       label: "Body",
@@ -339,6 +339,45 @@ export const PILLARS = {
           },
         ],
       },
+      {
+        id: "personality",
+        title: "INFJ Profile",
+        layout: "profile",
+        authoredBy: "ai",
+        description:
+          "My Myers-Briggs personality profile (INFJ) — understanding both the strengths and the shadow side.",
+        featurePhoto: {
+          slug: "infj-dark-side",
+          initials: "INFJ",
+          path: "assets/infj-dark-side.jpg",
+          caption: "The Dark Side of the INFJ — knowing your shadow is part of mastering your mind.",
+        },
+        overview: {
+          tag: "Myers-Briggs · INFJ",
+          title: "INFJ — Strengths & The Dark Side",
+          paragraphs: [
+            "My Myers-Briggs personality profile is INFJ — driven by deep pattern recognition, empathy, quiet conviction, and a pull toward meaning and authenticity over surface-level noise.",
+            "Self-awareness isn't complete if you only celebrate the flattering half of a profile. Paying attention to the dark side of the INFJ keeps blind spots visible before they run the show: relentless perfectionism, absorbing other people's emotional weight, getting caught in overthinking loops, idealizing people or outcomes, and retreating into quiet detachment — the classic INFJ 'door slam' — when pushed past exhaustion.",
+          ],
+        },
+        highlights: [
+          {
+            label: "Core Drive",
+            value: "Depth & Meaning",
+            detail: "Intuition, empathy, long-range vision",
+          },
+          {
+            label: "Shadow Pattern",
+            value: "Perfectionism",
+            detail: "Over-idealization & Ni-Ti loops",
+          },
+          {
+            label: "Defense Mechanism",
+            value: "The Door Slam",
+            detail: "Quiet withdrawal under burnout",
+          },
+        ],
+      },
     ],
   },
 
@@ -570,9 +609,18 @@ export const PILLARS = {
           "Light-roast specialty coffee, a multi-year SEY subscription, and a clean, repeatable pour-over ritual.",
         featurePhoto: {
           slug: "coffee-santa-fe",
+          initials: "SF",
           path: "assets/coffee-santa-fe.jpg",
           caption:
             "A funny moment caught right next to a really good coffee shop in Santa Fe, New Mexico.",
+        },
+        stationPhoto: {
+          slug: "coffee-station",
+          initials: "RIG",
+          path: "assets/coffee-station.jpg",
+          title: "The Home Coffee Station",
+          caption:
+            "My home coffee station — such a beautiful gesture from Mercedes Glendenning to have this installed when our kitchen was remodeled.",
         },
         roaster: {
           tag: "Longtime Subscription",
