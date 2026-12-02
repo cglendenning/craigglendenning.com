@@ -81,32 +81,6 @@ function renderHome() {
     )
     .join("");
 
-  const pillarCards = PILLAR_ORDER.map((key) => {
-    const p = PILLARS[key];
-    const pills = p.sections
-      .map(
-        (s) =>
-          `<a class="pillar-pill" href="#${p.id}/${s.id}">${esc(s.title)}</a>`
-      )
-      .join("");
-
-    return `
-      <article class="pillar-card">
-        <div>
-          <a href="#${p.id}">
-            <div class="pillar-card-top">
-              <span class="pillar-index">${p.index}</span>
-              <span class="pillar-arrow" aria-hidden="true">&#8599;</span>
-            </div>
-            <h3>${esc(p.title)}</h3>
-            <p>${esc(p.summary)}</p>
-          </a>
-        </div>
-        <div class="pillar-pills">${pills}</div>
-      </article>
-    `;
-  }).join("");
-
   return `
     <div class="view-enter">
       <section class="hero" aria-label="Introduction">
@@ -122,29 +96,12 @@ function renderHome() {
         </div>
 
         <div class="hero-content">
-          <p class="eyebrow">${esc(SITE.tagline)}</p>
           <h1 class="hero-title">${esc(SITE.name)}</h1>
           ${renderProvenanceBadge(SITE.authoredBy)}
           <p class="hero-lead">${esc(SITE.heroLead)}</p>
           <div class="hero-paragraphs">
             ${summaryHtml}
           </div>
-          <div class="hero-actions">
-            <a href="#mind" class="btn btn-primary">Explore Mind</a>
-            <a href="#body" class="btn btn-ghost">Body</a>
-            <a href="#spirit" class="btn btn-ghost">Spirit</a>
-            <a href="#interests" class="btn btn-ghost">Interests</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="pillars-section" aria-label="Explore the Site">
-        <div class="section-heading-row">
-          <h2 class="section-heading">Explore the Site</h2>
-          <p class="section-subheading">Select a tab or jump directly to any section</p>
-        </div>
-        <div class="pillars-grid">
-          ${pillarCards}
         </div>
       </section>
     </div>
