@@ -40,6 +40,10 @@ export const SITE = {
       label: "Spirit",
       text: "Beneath intellect and physical strength is stillness and meaning. Here I gather reflections from my SKY practice, the nuanced power of words in Synonyms, enduring ideas in Philosophy, and the Music that fuels focus, energy, and reflection.",
     },
+    {
+      label: "Interests",
+      text: "The craft, rituals, and everyday passions I enjoy — starting with Coffee, from a longtime subscription to SEY Coffee roasters in Brooklyn to a dialed-in Kalita Wave pour-over ritual.",
+    },
   ],
 };
 
@@ -547,6 +551,57 @@ export const PILLARS = {
       },
     ],
   },
+
+  interests: {
+    id: "interests",
+    index: "04",
+    title: "Interests",
+    summary:
+      "The craft, hobbies, and daily rituals I geek out on — beginning with specialty coffee and pour-over brewing.",
+    intro:
+      "Everyday crafts, favorite discoveries, and rituals worth dialing in.",
+    sections: [
+      {
+        id: "coffee",
+        title: "Coffee",
+        layout: "coffee",
+        authoredBy: "ai",
+        description:
+          "Light-roast specialty coffee, a multi-year SEY subscription, and a clean, repeatable pour-over ritual.",
+        featurePhoto: {
+          slug: "coffee-santa-fe",
+          path: "assets/coffee-santa-fe.jpg",
+          caption:
+            "A funny moment caught right next to a really good coffee shop in Santa Fe, New Mexico.",
+        },
+        roaster: {
+          tag: "Longtime Subscription",
+          title: "SEY Coffee — Brooklyn, NY",
+          paragraphs: [
+            "I've held a subscription to SEY Coffee roasters in Brooklyn for many years. Their approach to clean, vibrant, light-roasted single-origin coffees consistently highlights clarity, sweetness, and terroir without roast bitterness.",
+            "Every morning cup is a small ritual of precision and presence — dialing in water temperature, grind, and pour rate to let great beans shine.",
+          ],
+        },
+        rig: [
+          {
+            label: "Kettle & Temp",
+            value: "202°F (Sea Level)",
+            detail: "Electric gooseneck kettle",
+          },
+          {
+            label: "Dripper",
+            value: "Kalita Wave",
+            detail: "Flat-bottom pour-over",
+          },
+          {
+            label: "Brew Ratio",
+            value: "1 : 16",
+            detail: "Coffee to water",
+          },
+        ],
+      },
+    ],
+  },
 };
 
-export const PILLAR_ORDER = ["mind", "body", "spirit"];
+export const PILLAR_ORDER = ["mind", "body", "spirit", "interests"];

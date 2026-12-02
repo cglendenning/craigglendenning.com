@@ -74,6 +74,15 @@ html[data-pillar="spirit"] {
   --border-strong: rgba(125, 211, 252, 0.54);
 }
 
+html[data-pillar="interests"] {
+  --accent: #22d3ee;
+  --accent-bright: #7ef2ff;
+  --accent-soft: rgba(34, 211, 238, 0.13);
+  --accent-glow: rgba(34, 211, 238, 0.23);
+  --border: rgba(34, 211, 238, 0.22);
+  --border-strong: rgba(34, 211, 238, 0.52);
+}
+
 /* Stealth Mode (Minimal glow, grid dimmed, still dark aqua) */
 html[data-hud="stealth"] .hud-grid {
   opacity: 0.15;
@@ -653,7 +662,7 @@ html[data-hud="stealth"] .hud-dot {
 
 .pillars-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -973,6 +982,101 @@ html[data-hud="stealth"] .hud-dot {
   font-weight: 500;
   color: var(--accent-bright);
   line-height: 1.5;
+}
+
+/* Feature Photo + Rig Specs Panel (Coffee / Interests) */
+.feature-split {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.feature-photo-card {
+  background: var(--bg-surface);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feature-photo-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, rgba(0, 229, 255, 0.14), rgba(4, 11, 22, 0.92) 72%);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.feature-photo-caption {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  margin: 0;
+  padding: 0 4px 4px;
+}
+
+.rig-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.rig-spec {
+  background: rgba(0, 229, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rig-spec-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.rig-spec-value {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.rig-spec-detail {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 860px) {
+  .feature-split {
+    grid-template-columns: 1fr;
+  }
+
+  .rig-specs {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* HUD Card Grids */

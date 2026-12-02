@@ -14,6 +14,7 @@ if (footerYear) {
 
 const PHOTO_PREVIEW_KEY = "cg_photo_preview";
 const MENTOR_PHOTO_PREFIX = "cg_mentor_photo_";
+const FEATURE_PHOTO_PREFIX = "cg_feature_photo_";
 let resolvedPhotoSrc = localStorage.getItem(PHOTO_PREVIEW_KEY) || null;
 let activeUploadTarget = { type: "hero", slug: null };
 
@@ -45,6 +46,19 @@ function handlePhotoFile(file) {
       try {
         localStorage.setItem(
           MENTOR_PHOTO_PREFIX + activeUploadTarget.slug,
+          dataUrl
+        );
+      } catch {
+        // Ignore storage quota errors
+      }
+      render();
+      return;
+    }
+
+    if (activeUploadTarget.type === "feature" && activeUploadTarget.slug) {
+      try {
+        localStorage.setItem(
+          FEATURE_PHOTO_PREFIX + activeUploadTarget.slug,
           dataUrl
         );
       } catch {
@@ -214,6 +228,7 @@ function renderHome() {
             <a href="#mind" class="btn btn-primary">Explore Mind</a>
             <a href="#body" class="btn btn-ghost">Body</a>
             <a href="#spirit" class="btn btn-ghost">Spirit</a>
+            <a href="#interests" class="btn btn-ghost">Interests</a>
           </div>
         </div>
       </section>
@@ -312,6 +327,63 @@ function renderSectionBody(section) {
         }
       </article>
       ${cardsHtml ? `<div class="cards-grid">${cardsHtml}</div>` : ""}
+    `;
+  }
+
+  if (section.layout === "coffee") {
+    const photo = section.featurePhoto;
+    const cachedFeature = localStorage.getItem(
+      FEATURE_PHOTO_PREFIX + photo.slug
+    );
+    const photoSrc = cachedFeature || photo.path;
+    const roasterParagraphs = (section.roaster?.paragraphs || [])
+      .map((p) => `<p>${esc(p)}</p>`)
+      .join("");
+    const rigHtml = (section.rig || [])
+      .map(
+        (spec) => `
+        <div class="rig-spec">
+          <span class="rig-spec-label">${esc(spec.label)}</span>
+          <span class="rig-spec-value">${esc(spec.value)}</span>
+          <span class="rig-spec-detail">${esc(spec.detail)}</span>
+        </div>
+      `
+      )
+      .join("");
+
+    return `
+      <div class="feature-split">
+        <figure class="feature-photo-card">
+          <div class="feature-photo-frame" data-feature-frame="${esc(photo.slug)}">
+            <img
+              src="${esc(photoSrc)}"
+              alt="${esc(photo.caption)}"
+              class="feature-photo-img"
+              data-feature-slug="${esc(photo.slug)}"
+              data-feature-path="${esc(photo.path)}"
+            />
+            <button
+              type="button"
+              class="portrait-overlay-btn"
+              data-upload-feature="${esc(photo.slug)}"
+            >Change photo</button>
+          </div>
+          <figcaption class="feature-photo-caption">${esc(photo.caption)}</figcaption>
+        </figure>
+
+        <article class="essay-panel" style="margin-bottom: 0;">
+          <div class="entry-meta" style="margin-bottom: 12px;">
+            <span class="entry-tag">${esc(section.roaster.tag)}</span>
+          </div>
+          <h3 class="essay-headline">${esc(section.roaster.title)}</h3>
+          <div class="essay-body">
+            ${roasterParagraphs}
+          </div>
+          <div class="rig-specs">
+            ${rigHtml}
+          </div>
+        </article>
+      </div>
     `;
   }
 
@@ -488,6 +560,39 @@ function bindMentorInteractions() {
       activeUploadTarget = {
         type: "mentor",
         slug: btn.dataset.uploadMentor,
+      };
+      photoUploadInput?.click();
+    });
+  });
+
+  document.querySelectorAll(".feature-photo-img").forEach((img) => {
+    img.addEventListener("error", () => {
+      const wrap = img.parentElement;
+      if (!wrap) return;
+      const slug = img.dataset.featureSlug;
+      const path = img.dataset.featurePath;
+      const placeholder = document.createElement("div");
+      placeholder.className = "portrait-placeholder";
+      placeholder.innerHTML = `
+        <div class="portrait-initials" style="font-size: 20px;">SF</div>
+        <p class="portrait-hint">Save your Santa Fe photo at <code>${esc(path)}</code> or preview it now.</p>
+        <button type="button" class="portrait-upload-btn" data-upload-feature="${esc(slug)}">+ Upload Photo</button>
+      `;
+      img.replaceWith(placeholder);
+      placeholder
+        .querySelector("[data-upload-feature]")
+        ?.addEventListener("click", () => {
+          activeUploadTarget = { type: "feature", slug };
+          photoUploadInput?.click();
+        });
+    });
+  });
+
+  document.querySelectorAll("[data-upload-feature]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeUploadTarget = {
+        type: "feature",
+        slug: btn.dataset.uploadFeature,
       };
       photoUploadInput?.click();
     });
