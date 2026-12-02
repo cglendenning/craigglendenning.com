@@ -26,9 +26,21 @@ export const SITE = {
   photoPath: "assets/craig.jpg", // Drop your portrait image here as assets/craig.jpg
   authoredBy: "ai",
   heroLead:
-    "Hi, I'm Craig. This is my corner of the internet for the ideas, practices, and people that shape how I think, build, train, and live.",
-  heroBody:
-    "I organize what I'm exploring across three pillars — cultivating clarity in the mind, resilience in the body, and stillness in the spirit. Everything here is a living notebook, refined over time.",
+    "Hi, I'm Craig — a lifelong builder exploring what it means to think clearly, stay physically strong, and live with presence and intention.",
+  heroSummary: [
+    {
+      label: "Mind",
+      text: "Here you'll find the Mentors who have deeply shaped my perspective across psychology, awakening, courage, metabolic science, consciousness, and entrepreneurship; the Mental Models I return to for clear reasoning; and my view on Technology — where AI turns our native language into the highest layer of abstraction for building.",
+    },
+    {
+      label: "Body",
+      text: "Physical capability is the foundation for everything else. This tab covers how I train and build resilience through CrossFit, fuel energy and metabolic health through intentional Nutrition, and maintain joint longevity through daily Mobility work.",
+    },
+    {
+      label: "Spirit",
+      text: "Beneath intellect and physical strength is stillness and meaning. Here I gather reflections from my SKY practice, the nuanced power of words in Synonyms, enduring ideas in Philosophy, and the Music that fuels focus, energy, and reflection.",
+    },
+  ],
 };
 
 export const PILLARS = {

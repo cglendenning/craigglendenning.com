@@ -1,38 +1,12 @@
 import { AUTHORSHIP, SITE, PILLARS, PILLAR_ORDER } from "../data/content.js";
 
 const appEl = document.getElementById("app");
-const hudToggleBtn = document.getElementById("hudToggle");
-const hudToggleLabel = document.getElementById("hudToggleLabel");
 const photoUploadInput = document.getElementById("photoUploadInput");
 const footerYear = document.getElementById("footerYear");
 
-footerYear.textContent = new Date().getFullYear();
-
-/* ==========================================================================
-   HUD Mode Toggle (Full Stark HUD vs Stealth Dark — always dark aqua)
-   ========================================================================== */
-
-const HUD_KEY = "cg_hud_mode";
-
-function applyHudMode(mode) {
-  const normalized = mode === "stealth" ? "stealth" : "full";
-  document.documentElement.dataset.hud = normalized;
-  if (hudToggleLabel) {
-    hudToggleLabel.textContent = normalized === "full" ? "HUD" : "STEALTH";
-  }
+if (footerYear) {
+  footerYear.textContent = new Date().getFullYear();
 }
-
-function initHudMode() {
-  const saved = localStorage.getItem(HUD_KEY);
-  applyHudMode(saved || "full");
-}
-
-hudToggleBtn?.addEventListener("click", () => {
-  const next =
-    document.documentElement.dataset.hud === "stealth" ? "full" : "stealth";
-  applyHudMode(next);
-  localStorage.setItem(HUD_KEY, next);
-});
 
 /* ==========================================================================
    Portrait Resolution (assets/craig.jpg OR local browser preview)
@@ -40,7 +14,7 @@ hudToggleBtn?.addEventListener("click", () => {
 
 const PHOTO_PREVIEW_KEY = "cg_photo_preview";
 const MENTOR_PHOTO_PREFIX = "cg_mentor_photo_";
-let resolvedPhotoSrc = null;
+let resolvedPhotoSrc = localStorage.getItem(PHOTO_PREVIEW_KEY) || null;
 let activeUploadTarget = { type: "hero", slug: null };
 
 function checkAssetPhoto(src) {
@@ -56,11 +30,9 @@ async function resolvePortrait() {
   const assetOk = await checkAssetPhoto(SITE.photoPath);
   if (assetOk) {
     resolvedPhotoSrc = assetOk;
-    return;
-  }
-  const savedPreview = localStorage.getItem(PHOTO_PREVIEW_KEY);
-  if (savedPreview) {
-    resolvedPhotoSrc = savedPreview;
+    if (getRoute().tab === "home") {
+      render();
+    }
   }
 }
 
@@ -71,7 +43,10 @@ function handlePhotoFile(file) {
     const dataUrl = reader.result;
     if (activeUploadTarget.type === "mentor" && activeUploadTarget.slug) {
       try {
-        localStorage.setItem(MENTOR_PHOTO_PREFIX + activeUploadTarget.slug, dataUrl);
+        localStorage.setItem(
+          MENTOR_PHOTO_PREFIX + activeUploadTarget.slug,
+          dataUrl
+        );
       } catch {
         // Ignore storage quota errors
       }
@@ -92,7 +67,7 @@ function handlePhotoFile(file) {
   reader.readAsDataURL(file);
 }
 
-photoUploadInput.addEventListener("change", (e) => {
+photoUploadInput?.addEventListener("change", (e) => {
   const file = e.target.files?.[0];
   handlePhotoFile(file);
   e.target.value = "";
@@ -173,12 +148,19 @@ function renderHome() {
     : `
       <div class="portrait-placeholder">
         <div class="portrait-initials">CG</div>
-        <p class="portrait-hint">Drop your portrait at <code>assets/craig.jpg</code> or preview one right now.</p>
+        <p class="portrait-hint">Add your photo at <code>assets/craig.jpg</code> or preview one right now.</p>
         <button type="button" class="portrait-upload-btn" id="uploadPhotoBtn">
-          <span>+ Preview Photo</span>
+          <span>+ Upload Photo</span>
         </button>
       </div>
     `;
+
+  const summaryHtml = (SITE.heroSummary || [])
+    .map(
+      (item) =>
+        `<p><strong>${esc(item.label)}:</strong> ${esc(item.text)}</p>`
+    )
+    .join("");
 
   const pillarCards = PILLAR_ORDER.map((key) => {
     const p = PILLARS[key];
@@ -194,7 +176,7 @@ function renderHome() {
         <div>
           <a href="#${p.id}">
             <div class="pillar-card-top">
-              <span class="pillar-index">SYS.${p.index}</span>
+              <span class="pillar-index">${p.index}</span>
               <span class="pillar-arrow" aria-hidden="true">&#8599;</span>
             </div>
             <h3>${esc(p.title)}</h3>
@@ -215,7 +197,7 @@ function renderHome() {
           </div>
           ${
             !resolvedPhotoSrc
-              ? `<p class="portrait-caption">Drag &amp; drop an image onto the frame to preview</p>`
+              ? `<p class="portrait-caption">Drag &amp; drop your photo here to preview</p>`
               : ""
           }
         </div>
@@ -225,7 +207,9 @@ function renderHome() {
           <h1 class="hero-title">${esc(SITE.name)}</h1>
           ${renderProvenanceBadge(SITE.authoredBy)}
           <p class="hero-lead">${esc(SITE.heroLead)}</p>
-          <p class="hero-body">${esc(SITE.heroBody)}</p>
+          <div class="hero-paragraphs">
+            ${summaryHtml}
+          </div>
           <div class="hero-actions">
             <a href="#mind" class="btn btn-primary">Explore Mind</a>
             <a href="#body" class="btn btn-ghost">Body</a>
@@ -236,8 +220,8 @@ function renderHome() {
 
       <section class="pillars-section" aria-label="Three Pillars">
         <div class="section-heading-row">
-          <h2 class="section-heading">Three Pillars</h2>
-          <p class="section-subheading">// SELECT A MODULE OR JUMP TO ANY SECTION</p>
+          <h2 class="section-heading">Explore the Site</h2>
+          <p class="section-subheading">Select a tab or jump directly to any section</p>
         </div>
         <div class="pillars-grid">
           ${pillarCards}
@@ -425,7 +409,7 @@ function renderPillar(pillarId, activeSectionId) {
       <section class="topic-section" id="section-${section.id}">
         <div class="topic-header">
           <div>
-            <p class="topic-kicker">${esc(pillar.title)} // 0${
+            <p class="topic-kicker">${esc(pillar.title)} &middot; 0${
               pillar.sections.findIndex((s) => s.id === section.id) + 1
             }</p>
             <h2 class="topic-title">${esc(section.title)}</h2>
@@ -462,11 +446,11 @@ function bindHomeInteractions() {
 
   uploadBtn?.addEventListener("click", () => {
     activeUploadTarget = { type: "hero", slug: null };
-    photoUploadInput.click();
+    photoUploadInput?.click();
   });
   changeBtn?.addEventListener("click", () => {
     activeUploadTarget = { type: "hero", slug: null };
-    photoUploadInput.click();
+    photoUploadInput?.click();
   });
 
   if (frame) {
@@ -505,12 +489,13 @@ function bindMentorInteractions() {
         type: "mentor",
         slug: btn.dataset.uploadMentor,
       };
-      photoUploadInput.click();
+      photoUploadInput?.click();
     });
   });
 }
 
 function render() {
+  if (!appEl) return;
   const { tab, section } = getRoute();
   updateNavAndTheme(tab);
 
@@ -526,12 +511,9 @@ function render() {
 }
 
 /* ==========================================================================
-   Boot
+   Boot — render immediately, then check for assets/craig.jpg
    ========================================================================== */
 
-initHudMode();
 window.addEventListener("hashchange", render);
-
-resolvePortrait().then(() => {
-  render();
-});
+render();
+resolvePortrait();

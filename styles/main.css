@@ -110,8 +110,8 @@ body {
   overflow-x: hidden;
 }
 
-/* Holographic Blueprint Grid Overlay */
-.hud-grid {
+/* Subtle Illuminated Grid Overlay */
+.bg-grid {
   position: fixed;
   inset: 0;
   pointer-events: none;
@@ -122,7 +122,6 @@ body {
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse 85% 75% at 50% 20%, #000 35%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 20%, #000 35%, transparent 100%);
-  transition: opacity 0.4s var(--ease-out);
 }
 
 /* Luminous Arc Reactor Ambient Aura */
@@ -549,8 +548,28 @@ html[data-hud="stealth"] .hud-dot {
   font-size: 15.5px;
   line-height: 1.76;
   color: var(--ink-secondary);
-  margin: 0 0 30px;
-  max-width: 60ch;
+  margin: 0 0 16px;
+  max-width: 62ch;
+}
+
+.hero-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.hero-paragraphs p {
+  font-size: 15.5px;
+  line-height: 1.76;
+  color: var(--ink-secondary);
+  margin: 0;
+  max-width: 64ch;
+}
+
+.hero-paragraphs strong {
+  color: var(--accent-bright);
+  font-weight: 600;
 }
 
 .hero-actions {
