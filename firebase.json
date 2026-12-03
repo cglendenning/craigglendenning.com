@@ -9,6 +9,7 @@
       ".firebase/**",
       "**/node_modules/**",
       "README.md",
+      "AGENTS.md",
       "package.json"
     ]
   }

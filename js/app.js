@@ -51,7 +51,11 @@ function getRoute() {
   }
   const [tab, section] = raw.split("/");
   if (PILLARS[tab]) {
-    const validSection = PILLARS[tab].sections.some((s) => s.id === section)
+    const validSection = PILLARS[tab].sections.some(
+      (s) =>
+        s.id === section ||
+        (s.layout === "accordion" && s.rows?.some((r) => r.id === section))
+    )
       ? section
       : null;
     return { tab, section: validSection };
@@ -134,7 +138,31 @@ function renderHome() {
   `;
 }
 
-function renderProfileCards(list) {
+function renderRepoIcon(kind) {
+  const attrs = 'width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+  switch (kind) {
+    case "pyramid":
+      return `<svg ${attrs}><polygon points="12 3 2 20 22 20"/><line x1="6.5" y1="12.5" x2="17.5" y2="12.5"/><line x1="4.2" y1="16.5" x2="19.8" y2="16.5"/></svg>`;
+    case "constellation":
+      return `<svg ${attrs}><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="17" cy="18" r="2.2"/><circle cx="7" cy="17" r="2.2"/><line x1="8" y1="6.8" x2="15.8" y2="6.2"/><line x1="17.6" y1="8.2" x2="17.2" y2="15.8"/><line x1="8.2" y1="8.4" x2="15.2" y2="16.3"/><line x1="7.8" y1="15" x2="16.2" y2="7.5"/></svg>`;
+    case "tank":
+      return `<svg ${attrs}><rect x="4" y="13" width="16" height="6" rx="3"/><path d="M8 13V9h7v4"/><line x1="15" y1="10.5" x2="21" y2="10.5"/><circle cx="7.5" cy="16" r="0.8"/><circle cx="12" cy="16" r="0.8"/><circle cx="16.5" cy="16" r="0.8"/></svg>`;
+    case "chip":
+      return `<svg ${attrs}><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><line x1="9" y1="2" x2="9" y2="6"/><line x1="15" y1="2" x2="15" y2="6"/><line x1="9" y1="18" x2="9" y2="22"/><line x1="15" y1="18" x2="15" y2="22"/><line x1="2" y1="9" x2="6" y2="9"/><line x1="2" y1="15" x2="6" y2="15"/><line x1="18" y1="9" x2="22" y2="9"/><line x1="18" y1="15" x2="22" y2="15"/></svg>`;
+    case "spark":
+      return `<svg ${attrs}><polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"/></svg>`;
+    case "database":
+      return `<svg ${attrs}><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6.5c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V5.5"/><path d="M4.5 12v6.5c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V12"/></svg>`;
+    case "water":
+      return `<svg ${attrs}><path d="M3 9c2.2 0 2.8-1.5 4.5-1.5S9.8 9 12 9s2.8-1.5 4.5-1.5S18.8 9 21 9"/><path d="M3 15c2.2 0 2.8-1.5 4.5-1.5S9.8 15 12 15s2.8-1.5 4.5-1.5S18.8 15 21 15"/></svg>`;
+    case "route":
+      return `<svg ${attrs}><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7.2 18H13a3 3 0 0 0 0-6H11a3 3 0 0 1 0-6h5.8"/></svg>`;
+    default:
+      return `<svg ${attrs}><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg>`;
+  }
+}
+
+function renderProfileCards(list, isCover = false) {
   return `
     <div class="mentors-list">
       ${list
@@ -148,11 +176,11 @@ function renderProfileCards(list) {
           return `
         <article class="mentor-card" data-mentor="${esc(person.slug)}">
           <div class="mentor-photo-col">
-            <div class="mentor-photo-wrap">
+            <div class="mentor-photo-wrap ${isCover ? "mentor-photo-wrap--cover" : ""}">
               <img
                 src="${esc(person.photo)}"
                 alt="${esc(person.name)}"
-                class="mentor-photo"
+                class="mentor-photo ${isCover ? "mentor-photo--cover" : ""}"
                 data-initials="${esc(person.initials)}"
                 ${person.photoPosition ? `style="object-position: ${esc(person.photoPosition)};"` : ""}
               />
@@ -173,6 +201,10 @@ function renderProfileCards(list) {
 }
 
 function renderSectionBody(section) {
+  if (section.layout === "books") {
+    return renderProfileCards(section.items, true);
+  }
+
   if (section.layout === "mentors") {
     let closingHtml = "";
     if (section.closingFeature) {
@@ -211,9 +243,57 @@ function renderSectionBody(section) {
       <div class="model-rows">
         ${section.rows
           .map((row) => {
-            const paragraphsHtml = (row.paragraphs || [])
-              .map((p) => `<p>${esc(p)}</p>`)
-              .join("");
+            if (row.section) {
+              const bodyInner = renderSectionBody(row.section);
+              return `
+            <details class="model-row" id="model-${esc(row.id)}">
+              <summary class="model-row-summary">
+                <div class="model-row-header">
+                  <h3 class="model-row-title">${esc(row.title)}</h3>
+                  ${row.teaser ? `<p class="model-row-teaser">${esc(row.teaser)}</p>` : ""}
+                </div>
+                <span class="model-row-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </summary>
+              <div class="model-row-body">
+                ${bodyInner}
+              </div>
+            </details>
+          `;
+            }
+
+            const renderSketch = (sketch, posClass) =>
+              sketch
+                ? `
+              <figure class="inline-sketch ${posClass}">
+                <img
+                  src="${esc(sketch.path)}"
+                  alt="${esc(sketch.caption || row.title)}"
+                  class="inline-sketch-img feature-photo-img"
+                  data-fallback-initials="${esc(sketch.initials || "SK")}"
+                />
+              </figure>
+            `
+                : "";
+
+            const rawParagraphs = row.paragraphs || [];
+            let paragraphsHtml = rawParagraphs.map((p) => `<p>${esc(p)}</p>`).join("");
+            if (row.inlineSketches) {
+              const { topRight, bottomLeft } = row.inlineSketches;
+              const pParts = rawParagraphs.map((p, idx) => {
+                const prefix = idx === 0 ? renderSketch(topRight, "inline-sketch--top-right") : "";
+                const mid =
+                  idx === rawParagraphs.length - 1
+                    ? renderSketch(bottomLeft, "inline-sketch--bottom-left")
+                    : "";
+                return `${prefix}${mid}<p>${esc(p)}</p>`;
+              });
+              paragraphsHtml = pParts.join("");
+            }
+
             const highlightsHtml = (row.highlights || [])
               .map(
                 (h) => `
@@ -239,11 +319,29 @@ function renderSectionBody(section) {
             `
               : "";
 
+            const questionsHtml = row.questions?.length
+              ? `
+              <div class="focus-questions-list">
+                ${row.questions
+                  .map(
+                    (q) => `
+                  <div class="focus-question-item">
+                    <h4 class="focus-question-prompt">${esc(q.question)}</h4>
+                    <p class="focus-question-commentary">${esc(q.commentary)}</p>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            `
+              : "";
+
             const textPanel = `
               <article class="essay-panel">
-                <div class="essay-body">
+                <div class="essay-body ${row.inlineSketches ? "essay-body--flow" : ""}">
                   ${paragraphsHtml}
                 </div>
+                ${questionsHtml}
                 ${linksHtml}
                 ${
                   highlightsHtml
@@ -393,15 +491,57 @@ function renderSectionBody(section) {
           const cHtml = panel.callout
             ? `<div class="essay-callout">${esc(panel.callout)}</div>`
             : "";
+          const lHtml = panel.link
+            ? panel.link.download
+              ? `<div class="resource-links-row"><a href="${esc(panel.link.url)}" download="${esc(panel.link.download)}" class="resource-link">${esc(panel.link.label)} <span aria-hidden="true">&#8595;</span></a></div>`
+              : `<div class="resource-links-row"><a href="${esc(panel.link.url)}" target="_blank" rel="noopener noreferrer" class="resource-link">${esc(panel.link.label)} <span aria-hidden="true">&#8599;</span></a></div>`
+            : "";
           return `
             <article class="essay-panel">
               <h3 class="essay-headline">${esc(panel.headline)}</h3>
               <div class="essay-body">${pHtml}</div>
+              ${lHtml}
               ${cHtml}
             </article>
           `;
         })
         .join("");
+    }
+
+    let portfolioHtml = "";
+    if (section.portfolio) {
+      const pf = section.portfolio;
+      const reposHtml = (pf.repos || [])
+        .map(
+          (repo) => `
+        <a href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer" class="repo-card">
+          <div class="repo-card-top">
+            <div class="repo-icon-box">${renderRepoIcon(repo.icon)}</div>
+            <span class="repo-lang">${esc(repo.language)}</span>
+          </div>
+          <h4 class="repo-name">
+            <span>${esc(repo.title)}</span>
+            <span aria-hidden="true">&#8599;</span>
+          </h4>
+          <p class="repo-desc">${esc(repo.description)}</p>
+        </a>
+      `
+        )
+        .join("");
+      portfolioHtml = `
+        <section class="portfolio-panel">
+          <div class="portfolio-header">
+            <div>
+              <h3 class="essay-headline" style="margin-bottom: 4px;">${esc(pf.title)}</h3>
+              <p class="topic-desc">${esc(pf.subtitle)}</p>
+            </div>
+            <a href="${esc(pf.githubUrl)}" target="_blank" rel="noopener noreferrer" class="resource-link">
+              ${esc(pf.githubLabel)} <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+          <div class="portfolio-grid">${reposHtml}</div>
+        </section>
+      `;
     }
 
     const pageDisclaimerHtml = section.disclaimer
@@ -427,6 +567,7 @@ function renderSectionBody(section) {
       </article>
       ${diagramBlockHtml}
       ${extraPanelsHtml}
+      ${portfolioHtml}
       ${builderHtml}
       ${cardsHtml ? `<div class="cards-grid" style="margin-bottom: 28px;">${cardsHtml}</div>` : ""}
       ${experimentHtml}
@@ -454,43 +595,35 @@ function renderSectionBody(section) {
       )
       .join("");
 
-    const funny = section.funnyPhoto;
-    const funnyHtml = funny
-      ? `
-        <figure class="feature-photo-card" style="margin-top: 24px;">
+    const renderFeatureFigure = (item, extraStyle = "") =>
+      item
+        ? `
+        <figure class="feature-photo-card" ${extraStyle ? `style="${extraStyle}"` : ""}>
           <div class="feature-photo-frame">
             <img
-              src="${esc(funny.path)}"
-              alt="${esc(funny.caption)}"
+              src="${esc(item.path)}"
+              alt="${esc(item.caption)}"
               class="feature-photo-img"
-              data-fallback-initials="${esc(funny.initials || "IMG")}"
+              data-fallback-initials="${esc(item.initials || "IMG")}"
             />
           </div>
-          <figcaption class="feature-photo-caption">${esc(funny.caption)}</figcaption>
+          <figcaption class="feature-photo-caption">${esc(item.caption)}</figcaption>
         </figure>
       `
-      : "";
+        : "";
 
-    const station = section.stationPhoto;
-    let stationHtml = "";
-    if (station) {
-      stationHtml = `
-        <div class="photo-gallery-two">
-          <figure class="feature-photo-card">
-            <div class="feature-photo-frame">
-              <img
-                src="${esc(station.path)}"
-                alt="${esc(station.caption)}"
-                class="feature-photo-img"
-                data-fallback-initials="${esc(station.initials || "RIG")}"
-              />
-            </div>
-            <figcaption class="feature-photo-caption">${esc(station.caption)}</figcaption>
-          </figure>
-          ${funny ? funnyHtml.replace('style="margin-top: 24px;"', "") : ""}
-        </div>
-      `;
-    }
+    const galleryItems = [
+      section.roasterPhoto,
+      section.collectionPhoto,
+      section.stationPhoto,
+      section.funnyPhoto,
+      ...(section.extraPhotos || []),
+    ].filter(Boolean);
+    const stationHtml = galleryItems.length
+      ? `<div class="photo-gallery-two">${galleryItems
+          .map((item) => renderFeatureFigure(item))
+          .join("")}</div>`
+      : "";
 
     const extraCardsHtml = (section.items || [])
       .map(
@@ -692,7 +825,18 @@ function renderSectionBody(section) {
 
 function renderPillar(pillarId, activeSectionId) {
   const pillar = PILLARS[pillarId];
-  const currentSectionId = activeSectionId || pillar.sections[0]?.id;
+  let currentSectionId = activeSectionId || pillar.sections[0]?.id;
+  if (
+    currentSectionId &&
+    !pillar.sections.some((s) => s.id === currentSectionId)
+  ) {
+    const parentAccordion = pillar.sections.find(
+      (s) => s.layout === "accordion" && s.rows?.some((r) => r.id === currentSectionId)
+    );
+    if (parentAccordion) {
+      currentSectionId = parentAccordion.id;
+    }
+  }
 
   const subnav = `
     <div class="subnav" role="tablist" aria-label="${esc(pillar.title)} sections">
@@ -788,6 +932,12 @@ function render() {
   }
 
   bindImageFallbacks();
+  if (section) {
+    const nestedRow = document.getElementById(`model-${section}`);
+    if (nestedRow && nestedRow.tagName === "DETAILS") {
+      nestedRow.open = true;
+    }
+  }
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
