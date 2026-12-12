@@ -1631,7 +1631,7 @@ export const PILLARS = {
               path: "assets/synonyms/all-one-truth.jpg",
               initials: "1T",
               caption:
-                "Different landscapes, eras, and symbols along the horizon — all converging upward toward one luminous moon, one shared timeless truth. Click to enlarge.",
+                "Seven origins, seven mental images — Spirit, Soul, Awareness, God, Christ, Yahweh, and The Now — all pointing inward toward one shared, unnamed timeless truth. Click to enlarge.",
             },
             callout:
               "Spirit · Soul · Awareness · God · Christ · Yahweh · The Now — different origins, different images, one shared truth.",
