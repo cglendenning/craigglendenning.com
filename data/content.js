@@ -1013,6 +1013,40 @@ export const PILLARS = {
               caption: "The Four Tendencies — Upholder profile: meets both outer and inner expectations.",
             },
           },
+          {
+            id: "flow-profile",
+            title: "Flow Profile",
+            teaser:
+              "Deep Thinker (Flow Genome Project) — solitary maker who enters flow through creative, reflective, 'soothingly repetitive' work.",
+            paragraphs: [
+              "In the Flow Genome Project's Flow Profile framework — developed by Steven Kotler and Jamie Wheal to map how different people most reliably access peak flow states across four archetypes (Deep Thinker, Hard Charger, Flow Goer, and Crowd Pleaser) — my profile is Deep Thinker.",
+              "Deep Thinkers experience flow primarily as an internal, solitary, deeply focused practice rather than in crowds or constant external stimulation. They thrive on autonomy, stillness, and protected sanctuaries of uninterrupted concentration — often early mornings or quiet windows away from administrative noise — where creative problem-solving and inspiration can unfold uninhibited. Their kryptonite is an always-on, hyper-connected environment filled with constant interruptions and shallow multitasking.",
+              "Many parts of the Deep Thinker profile describe the way I get into flow perfectly, yet two insights in particular landed with profound impact. First, I resonate deeply with the profile's phrase \"soothingly repetitive\" — that steady, rhythmic engagement that lets the nervous system settle and opens a clean doorway straight into flow. Second, recognizing that I am fundamentally a \"maker\" illuminates so much of how I'm wired: whether building systems, creating software, playing guitar, or crafting a daily ritual, making things in quiet, uninterrupted focus is where my mind comes most alive.",
+            ],
+            highlights: [
+              {
+                label: "Flow Profile",
+                value: "Deep Thinker",
+                detail: "Solitary, reflective & deeply focused",
+              },
+              {
+                label: "Core Identity",
+                value: "A Maker",
+                detail: "Building, crafting, coding & music",
+              },
+              {
+                label: "Key Trigger",
+                value: "Soothingly Repetitive",
+                detail: "Rhythmic craft + quiet sanctuary",
+              },
+            ],
+            links: [
+              {
+                label: "Read the Deep Thinker Flow Profile (Flow Genome Project)",
+                url: "https://www.flowgenomeproject.com/flow-profile-deep-thinker-sk",
+              },
+            ],
+          },
         ],
       },
       {
