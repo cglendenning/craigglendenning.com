@@ -34,9 +34,9 @@ This document preserves architecture, content inventory, conventions, and deploy
     - `highlights` (structured metric/summary cards)
     - `image` / `portfolio` / nested sub-accordions / coffee galleries (used in `Interests`)
   - `profile`: Overview + feature photo + highlights (+ optional artist/moreArtists lists for Music).
-  - `essay`: Long-form essays supporting `diagram`, `extraPanels` (with optional downloadable PDF `link` and optional lightbox-enabled `image`), `disclaimer`, and `items` (e.g., Synonyms).
+  - `essay`: Long-form essays supporting `diagram`, `synonymShowcase` (alternating interspersed visual collage with prominent etymology/origin blocks), `extraPanels` (with optional downloadable PDF `link` and optional lightbox-enabled `image`), `disclaimer`, and `items`.
 
-## 4. Current Content Inventory (as of Dec 9, 2026)
+## 4. Current Content Inventory (as of Dec 12, 2026)
 - **Mind (`PILLARS.mind`):**
   - **Mentors (24):** Dr. David Burns, Mooji, Eckhart Tolle, Dr. Jordan Peterson, Tony Blauer, Steve Jobs, Steven Kotler, Dr. Thomas Seyfried, Dr. Kelly Starrett, Dr. Robert Cywes, Dr. Dean Radin, Tom Campbell, Dr. Martin Luther King Jr., Dan Sullivan, Elon Musk, Brandon Turner, Alex Hormozi, Greg Glassman, Tad Hargrave, Dr. Gerald Schroeder, Commander Mark Divine, Michael A. Singer, Paul Graham, Tony Robbins.
   - **Mental Models (6 rows):** `emotions-output`, `green-pyramid`, `six-spaces` (includes asset vs. liability framing), `campfires-and-vampires` (with `campfire-sketch.png`, `vampire-sketch.png`, and `assets/Campfires-And-Vampires.pdf`), `scsc-antidote-to-vuca`, `focusing-questions` (summary + 4 focusing questions with commentary: *"How can I feel good in this situation?"*, *"What would have to be true…?"*, *"What do I really want in this situation?"*, *"What is the outcome I am looking for?"*).
@@ -46,7 +46,7 @@ This document preserves architecture, content inventory, conventions, and deploy
 - **Body (`PILLARS.body`):**
   - **CrossFit** (`profile`), **Nutrition** (`essay` — science, vascular/endothelial framing, *The Other 23* + `assets/The-Other-23.pdf`), **Mobility** (`essay` — PNF stretching & joint mechanics).
 - **Spirit (`PILLARS.spirit`):**
-  - **SKY** (`profile`), **Synonyms** (`essay`), **Philosophy** (`essay` — 5 structured panels: Pure Awareness, Strong Opinions Loosely Held, Real-World Constraints, Three Pillars of Communication, and Truth Seeking Converges at Depth with `assets/truth-seekers-convergence.jpg`), **Music** (`profile`), **Movies (16)** (*The Matrix*, *Interstellar*, *Talladega Nights*, *Walk Hard*, *Office Space*, *Step Brothers*, *Napoleon Dynamite*, *Iron Man 2*, *Pulp Fiction*, *Nacho Libre*, *Idiocracy*, *Due Date*, *Free Solo*, *Monty Python and the Holy Grail*, *Limitless*, *I Am*).
+  - **SKY** (`profile`), **Synonyms** (`essay` — intro + interspersed 7-entry visual collage for Spirit, Soul, Awareness, God, Christ, Yahweh, and The Now with origin callouts and `assets/synonyms/*.jpg` + closing unity wrap-up with `assets/synonyms/all-one-truth.jpg`), **Philosophy** (`essay` — 5 structured panels: Pure Awareness, Strong Opinions Loosely Held, Real-World Constraints, Three Pillars of Communication, and Truth Seeking Converges at Depth with `assets/truth-seekers-convergence.jpg`), **Music** (`profile`), **Movies (16)** (*The Matrix*, *Interstellar*, *Talladega Nights*, *Walk Hard*, *Office Space*, *Step Brothers*, *Napoleon Dynamite*, *Iron Man 2*, *Pulp Fiction*, *Nacho Libre*, *Idiocracy*, *Due Date*, *Free Solo*, *Monty Python and the Holy Grail*, *Limitless*, *I Am*).
 
 ## 5. Verification & Deployment Workflow
 1. **Local Preview:**

@@ -1498,18 +1498,145 @@ export const PILLARS = {
         layout: "essay",
         authoredBy: "ai",
         description:
-          "Many words across traditions, languages, and eras — all pointing toward the exact same non-object substrate.",
+          "Seven words across traditions, languages, and eras — each carrying its own origin and mental image, yet all pointing toward the exact same timeless truth.",
         essay: {
           headline: "Many Words for the Same Thing",
           paragraphs: [
-            "Human language is remarkably effective for describing objects — chairs, mountains, clocks, and bodies — because objects have edges, locations, and duration. Yet we continually reach for words to point at something that is not an object at all: the non-entity that lives outside of physical matter reality and outside of time, the essential substrate out of which all of our existence comes. Because a non-object can never be fully captured in vocabulary, cultures across history have invented many different words that are ultimately synonyms pointing at the exact same timeless reality.",
-            "Spirit comes from the Latin spiritus — literally 'breath' or 'wind,' echoing the Hebrew ruach and Greek pneuma — naming the invisible animating force of life that moves through everything without ever being seen as a material thing. Soul traces back to the Old English sāwol and the Greek psyche, pointing to the indivisible inner essence that endures untouched beneath shifting thoughts, roles, and circumstances. Awareness, rooted in the Old English gewær ('awake, watchful'), strips away religious framing altogether to name the open, silent witnessing presence in which every thought, emotion, and perception arises.",
-            "Across spiritual traditions, the same pointer takes deeper reverential names. God, descending from the Proto-Germanic gudan ('that which is invoked'), stands as an umbrella name for the ultimate source and ground of being rather than a separate object inside the universe. Christ derives from the Greek Christos ('the anointed one,' translating the Hebrew Mashiach) and points beyond history to awakened, universal presence — Christ consciousness fully realized in lived experience. In the Hebrew Bible, Yahweh (the sacred four-letter Tetragrammaton, YHWH, rooted in the verb 'to be' — 'I AM THAT I AM') was held as too sacred to even be spoken aloud, an extraordinarily apt way to honor an essential substrate that exists prior to human concepts and refuses to be reduced to a word.",
-            "Eastern traditions and contemporary contemplation converge on the exact same pointer. The Tao — from the classical Chinese Dào, meaning 'the Way' — opens the Tao Te Ching with the warning that 'the Tao that can be spoken is not the eternal Tao,' acknowledging the exact same mystery as the unspoken name of Yahweh. And The Now — from the Old English nū — points not to a fleeting tick on a clock, but to the timeless, ever-present doorway outside past and future where all reality actually happens. Different origins, different centuries, different accents — yet every single one of these words is a finger pointing at the exact same moon.",
+            "Human language is remarkably effective for describing objects — chairs, mountains, clocks, and bodies — because objects have edges, locations, and duration. Yet we continually reach for words to point at something that is not an object at all: the non-entity that lives outside of physical matter reality and outside of time, the essential substrate out of which all of our existence comes.",
+            "Because a non-object can never be fully captured by a single vocabulary, cultures across history coined different words — each rooted in its own language and conjuring its own familiar image in the mind. Below, each name stands on its own so you can see where it came from and what it evokes — before bringing them all back together to recognize the single truth they share.",
           ],
-          callout:
-            "Spirit · Soul · Awareness · God · Christ · Yahweh · The Tao · The Now — different words, one shared reality.",
         },
+        synonymShowcase: [
+          {
+            word: "Spirit",
+            tradition: "Latin · Hebrew · Greek",
+            shape: "landscape",
+            origin:
+              "Latin spiritus (\"breath\" or \"wind\"), from spirare (\"to breathe\") — echoing the Hebrew ruach and Greek pneuma.",
+            paragraphs: [
+              "Across the ancient Mediterranean world, people noticed that the clearest boundary between a living body and inert matter was breath — invisible, weightless, and ceaselessly moving. Spirit entered English through Old French and Latin spiritus, carrying the exact same lineage as Hebrew ruach and Greek pneuma.",
+              "The word conjures air in motion, mist rising through trees, and an unseen animating current — pointing to the living force that moves through everything without ever becoming a solid object you can hold.",
+            ],
+            image: {
+              path: "assets/synonyms/spirit.jpg",
+              initials: "SP",
+              caption: "Spirit — invisible breath and living wind moving through the world. Click to enlarge.",
+            },
+          },
+          {
+            word: "Soul",
+            tradition: "Old English · Proto-Germanic · Greek",
+            shape: "portrait",
+            origin:
+              "Old English sāwol (from Proto-Germanic *saiwalō, linked by scholars to \"belonging to the sea\" — once imagined as the dwelling place of life before birth and after death), paralleling Greek psykhē.",
+            paragraphs: [
+              "Where spirit evokes the universal breath moving through all things, soul turns inward. Passing from Proto-Germanic into Old English sāwol and running alongside the Greek psykhē, it became the enduring word in Western thought for the deepest interior core of a person.",
+              "It typically conjures a quiet, luminous spark or inner flame within the human form — the indivisible essence that remains untouched beneath shifting thoughts, emotions, roles, and circumstances.",
+            ],
+            image: {
+              path: "assets/synonyms/soul.jpg",
+              initials: "SL",
+              caption: "Soul — the enduring inner flame untouched beneath passing thoughts and roles. Click to enlarge.",
+            },
+          },
+          {
+            word: "Awareness",
+            tradition: "Old English · Proto-Germanic",
+            shape: "wide",
+            origin:
+              "Old English gewær (\"awake, watchful, vigilant\"), descending from Proto-Indo-European *wer- (\"to perceive, watch out for\").",
+            paragraphs: [
+              "Rooted in the Old English gewær — simply meaning awake and watchful — awareness strips away religious framing, mythology, and institutional history altogether. It asks no belief system of the listener, only direct observation.",
+              "It conjures a vast, cloudless sky or a perfectly still alpine lake mirroring everything without disturbance: the open, silent witnessing presence in which every thought, emotion, and perception arises.",
+            ],
+            image: {
+              path: "assets/synonyms/awareness.jpg",
+              initials: "AW",
+              caption: "Awareness — calm, mirror-still watchful presence reflecting all that arises. Click to enlarge.",
+            },
+          },
+          {
+            word: "God",
+            tradition: "Proto-Germanic · Old English",
+            shape: "landscape",
+            origin:
+              "Old English god, descending from Proto-Germanic *gudan and Proto-Indo-European *ǵʰutóm (\"that which is invoked\" or \"called upon\").",
+            paragraphs: [
+              "Long before modern debates over theology, the Proto-Germanic root *gudan meant simply \"that which is invoked\" — the ultimate mystery human beings called out to when confronting the vastness of existence. It passed directly into Old English and across the Germanic languages as the broadest umbrella name for the absolute.",
+              "The word typically evokes towering celestial grandeur — light breaking through storm-filled heavens above a boundless horizon — pointing not to a separate object inside the universe, but to the ultimate source and ground of being itself.",
+            ],
+            image: {
+              path: "assets/synonyms/god.jpg",
+              initials: "GD",
+              caption: "God — transcendent light and the ultimate source behind all creation. Click to enlarge.",
+            },
+          },
+          {
+            word: "Christ",
+            tradition: "Greek · Hebrew",
+            shape: "portrait",
+            origin:
+              "Greek Khristós (\"the anointed one\"), translating the Hebrew Māšīaḥ (Messiah), from the ancient practice of anointing with sacred oil.",
+            paragraphs: [
+              "Originally a title rather than a surname, Christ came from the Greek Khristós — the direct translation of the Hebrew Mashiach (\"anointed\"). Across centuries of Christian mysticism and contemplation, the term grew beyond a single historical figure to point toward awakened, universal presence.",
+              "It often conjures luminous cathedral stained glass pouring warm jewel-toned grace into quiet stone — pointing to Christ consciousness fully realized in lived experience.",
+            ],
+            image: {
+              path: "assets/synonyms/christ.jpg",
+              initials: "CH",
+              caption: "Christ — radiant grace and awakened universal presence shining through form. Click to enlarge.",
+            },
+          },
+          {
+            word: "Yahweh",
+            tradition: "Biblical Hebrew · Ancient Near East",
+            shape: "landscape",
+            origin:
+              "The Hebrew Tetragrammaton YHWH (יהוה), rooted in the Semitic verb \"to be\" — famously revealed at Sinai as Ehyeh Asher Ehyeh (\"I AM THAT I AM\").",
+            paragraphs: [
+              "In the Hebrew Bible, the four-letter sacred name YHWH — grounded in pure being itself, \"I AM THAT I AM\" — was revered as too sacred to be spoken aloud. Readers substituted Adonai (\"Lord\") or HaShem (\"The Name\") rather than casually vocalizing it.",
+              "It evokes the ancient stillness of Mount Sinai and the unconsumed fire of the burning bush — an extraordinarily apt way to honor an essential substrate that exists prior to human concepts and refuses to be reduced to a word.",
+            ],
+            image: {
+              path: "assets/synonyms/yahweh.jpg",
+              initials: "YH",
+              caption: "Yahweh — ancient Sinai fire and the unspoken mystery of pure \"I AM.\" Click to enlarge.",
+            },
+          },
+          {
+            word: "The Now",
+            tradition: "Old English · Contemporary Contemplation",
+            shape: "landscape",
+            origin:
+              "Old English nū (\"at the present time\"), from Proto-Indo-European *nū — elevated in modern contemplative teaching to name timeless presence itself.",
+            paragraphs: [
+              "Descending from the ancient Proto-Indo-European root *nū into Old English and modern speech, now is one of the oldest and simplest words humans possess. Contemporary teachers stripped away millennia of religious terminology to point straight to it as the immediate doorway into being.",
+              "Rather than a ticking clock, The Now conjures a single water droplet frozen at the razor-sharp instant it meets a mirror-still surface — the timeless, ever-present doorway outside past and future where all reality actually happens.",
+            ],
+            image: {
+              path: "assets/synonyms/the-now.jpg",
+              initials: "NW",
+              caption: "The Now — the timeless, razor-sharp present instant where all reality unfolds. Click to enlarge.",
+            },
+          },
+        ],
+        extraPanels: [
+          {
+            headline: "All Names Point to the Same Truth",
+            paragraphs: [
+              "Step back and look at the imagery those seven words conjure up: wind moving through pines, an inner flame, a mirror-still lake, light breaking through storm clouds, cathedral stained glass, a burning desert bush, and a single frozen droplet of water. Different continents, different millennia, different languages, and completely different pictures in the human mind.",
+              "Yet beneath the surface of culture and vocabulary, every single one of these names is doing the exact same work — reaching past physical matter and linear time to point at the one essential substrate out of which all existence arises. Different origins, different accents, different images — every single one is a finger pointing at the exact same moon.",
+            ],
+            image: {
+              path: "assets/synonyms/all-one-truth.jpg",
+              initials: "1T",
+              caption:
+                "Different landscapes, eras, and symbols along the horizon — all converging upward toward one luminous moon, one shared timeless truth. Click to enlarge.",
+            },
+            callout:
+              "Spirit · Soul · Awareness · God · Christ · Yahweh · The Now — different origins, different images, one shared truth.",
+          },
+        ],
         items: [],
       },
       {

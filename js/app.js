@@ -483,6 +483,51 @@ function renderSectionBody(section) {
       `;
     }
 
+    let synonymShowcaseHtml = "";
+    if (section.synonymShowcase && section.synonymShowcase.length) {
+      synonymShowcaseHtml = `
+        <div class="synonym-showcase">
+          ${section.synonymShowcase
+            .map((entry, idx) => {
+              const isReverse = idx % 2 === 1;
+              const shapeClass = entry.shape ? `synonym-feature--${esc(entry.shape)}` : "";
+              const entryParagraphs = (entry.paragraphs || [])
+                .map((p) => `<p>${esc(p)}</p>`)
+                .join("");
+              return `
+                <article class="synonym-feature ${isReverse ? "synonym-feature--reverse" : ""} ${shapeClass}">
+                  <figure class="synonym-feature-media">
+                    <div class="synonym-photo-frame">
+                      <img
+                        src="${esc(entry.image.path)}"
+                        alt="${esc(entry.image.caption || entry.word)}"
+                        class="feature-photo-img"
+                        data-fallback-initials="${esc(entry.image.initials || entry.word.slice(0, 2).toUpperCase())}"
+                      />
+                    </div>
+                    ${entry.image.caption ? `<figcaption class="feature-photo-caption">${esc(entry.image.caption)}</figcaption>` : ""}
+                  </figure>
+                  <div class="synonym-feature-content">
+                    <div class="synonym-feature-kicker">
+                      <span class="synonym-feature-tradition">${esc(entry.tradition)}</span>
+                    </div>
+                    <h3 class="synonym-feature-word">${esc(entry.word)}</h3>
+                    <div class="synonym-origin-box">
+                      <span class="synonym-origin-label">Origin</span>
+                      <span class="synonym-origin-text">${esc(entry.origin)}</span>
+                    </div>
+                    <div class="essay-body synonym-feature-body">
+                      ${entryParagraphs}
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+    }
+
     let extraPanelsHtml = "";
     if (section.extraPanels && section.extraPanels.length) {
       extraPanelsHtml = section.extraPanels
@@ -582,6 +627,7 @@ function renderSectionBody(section) {
         }
       </article>
       ${diagramBlockHtml}
+      ${synonymShowcaseHtml}
       ${extraPanelsHtml}
       ${portfolioHtml}
       ${builderHtml}

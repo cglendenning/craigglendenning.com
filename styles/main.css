@@ -1205,6 +1205,171 @@ button {
   letter-spacing: 0.08em;
 }
 
+/* Interspersed Editorial Synonym Collage */
+.synonym-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.synonym-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  background: var(--bg-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+}
+
+.synonym-feature:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+}
+
+.synonym-feature--portrait {
+  grid-template-columns: minmax(0, 275px) minmax(0, 1fr);
+}
+
+.synonym-feature--wide {
+  grid-template-columns: minmax(0, 390px) minmax(0, 1fr);
+}
+
+.synonym-feature--reverse {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+}
+
+.synonym-feature--reverse.synonym-feature--portrait {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 275px);
+}
+
+.synonym-feature--reverse.synonym-feature--wide {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 390px);
+}
+
+.synonym-feature--reverse .synonym-feature-media {
+  order: 2;
+}
+
+.synonym-feature--reverse .synonym-feature-content {
+  order: 1;
+}
+
+.synonym-feature-media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.synonym-photo-frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: rgba(8, 7, 22, 0.9);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.48),
+    0 0 24px var(--accent-soft);
+}
+
+.synonym-feature-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.synonym-feature-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.synonym-feature-tradition {
+  color: var(--accent);
+}
+
+.synonym-feature-word {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--ink);
+  text-shadow: 0 0 26px var(--accent-glow);
+}
+
+.synonym-origin-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+}
+
+.synonym-origin-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.synonym-origin-text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--accent-bright);
+  font-weight: 500;
+}
+
+.synonym-feature-body {
+  gap: 12px;
+}
+
+.synonym-feature-body p {
+  font-size: 15.5px;
+  line-height: 1.76;
+}
+
+.synonym-feature-body p:first-child {
+  font-size: 15.5px;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 820px) {
+  .synonym-feature,
+  .synonym-feature--portrait,
+  .synonym-feature--wide,
+  .synonym-feature--reverse,
+  .synonym-feature--reverse.synonym-feature--portrait,
+  .synonym-feature--reverse.synonym-feature--wide {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 22px 20px;
+  }
+
+  .synonym-feature--reverse .synonym-feature-media,
+  .synonym-feature--reverse .synonym-feature-content {
+    order: initial;
+  }
+}
+
 /* Mentor & Artist Portrait Cards */
 .mentors-list {
   display: grid;
