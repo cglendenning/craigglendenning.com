@@ -496,10 +496,26 @@ function renderSectionBody(section) {
               ? `<div class="resource-links-row"><a href="${esc(panel.link.url)}" download="${esc(panel.link.download)}" class="resource-link">${esc(panel.link.label)} <span aria-hidden="true">&#8595;</span></a></div>`
               : `<div class="resource-links-row"><a href="${esc(panel.link.url)}" target="_blank" rel="noopener noreferrer" class="resource-link">${esc(panel.link.label)} <span aria-hidden="true">&#8599;</span></a></div>`
             : "";
+          const imgHtml = panel.image
+            ? `
+              <figure class="essay-panel-figure">
+                <div class="feature-photo-frame ${panel.image.lightSurface ? "feature-photo-frame--diagram" : ""}">
+                  <img
+                    src="${esc(panel.image.path)}"
+                    alt="${esc(panel.image.caption || panel.headline)}"
+                    class="feature-photo-img"
+                    data-fallback-initials="${esc(panel.image.initials || "PH")}"
+                  />
+                </div>
+                ${panel.image.caption ? `<figcaption class="feature-photo-caption">${esc(panel.image.caption)}</figcaption>` : ""}
+              </figure>
+            `
+            : "";
           return `
             <article class="essay-panel">
               <h3 class="essay-headline">${esc(panel.headline)}</h3>
               <div class="essay-body">${pHtml}</div>
+              ${imgHtml}
               ${lHtml}
               ${cHtml}
             </article>

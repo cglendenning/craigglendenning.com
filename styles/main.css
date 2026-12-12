@@ -833,6 +833,13 @@ button {
   box-shadow: 0 0 24px rgba(0, 229, 255, 0.1);
 }
 
+.essay-panel-figure {
+  margin: 26px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .resource-link {
   display: inline-flex;
   align-items: center;

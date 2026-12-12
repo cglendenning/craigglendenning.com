@@ -1518,7 +1518,7 @@ export const PILLARS = {
         layout: "essay",
         authoredBy: "ai",
         description:
-          "Pure awareness as the core of Being, holding strong opinions loosely, judging real choices in context, and creating resonance in communication.",
+          "Pure awareness as the core of Being, holding strong opinions loosely, judging real choices in context, creating resonance in communication, and how deep truth seeking converges across every discipline.",
         essay: {
           headline: "The Being in Human Being Is Pure Awareness",
           paragraphs: [
@@ -1556,6 +1556,23 @@ export const PILLARS = {
             ],
             callout:
               "Content · Context · Tone — when all three align, communication achieves genuine resonance.",
+          },
+          {
+            headline: "Truth Seeking Converges at Depth",
+            paragraphs: [
+              "Truth seeking can begin in any domain — science, engineering, philosophy, music, athletics, business, or spirituality. On the surface, those disciplines can look worlds apart, each with its own vocabulary, methods, and traditions. Yet as truth seekers dig deeply into whatever field they enter, something unmistakable happens: they inevitably grow closer to other truth seekers.",
+              "Think of it like one person in the United States starting to dig straight down and another person in Japan doing the exact same thing. At the surface, they begin oceans apart. Yet the deeper each one digs, the closer they become — converging toward the same center from completely different starting points.",
+              "Because of this convergence, people who are pure in their search for truth — in whatever discipline they are engaging in — will be noticed and honored by truth seekers from other disciplines. Even without sharing the same craft or domain expertise, a genuine seeker recognizes another person who is digging for what is real rather than performing for ego, status, or tribe.",
+              "There are also common approaches to truth seeking that serve as part of how truth seekers identify one another: intellectual honesty, going to first principles, following evidence wherever it leads, questioning comfortable assumptions, and staying humble before reality itself. Those shared disciplines act as an unmistakable signal across every boundary.",
+            ],
+            image: {
+              path: "assets/truth-seekers-convergence.jpg",
+              initials: "TS",
+              caption:
+                "Digging from the United States and Japan: truth seeking can start anywhere on the surface, yet the deeper seekers dig, the closer they converge toward the same core. Click to enlarge.",
+            },
+            callout:
+              "Truth seeking can begin in any domain — the deeper you dig, the closer you come to every other genuine seeker, recognized and honored across disciplines by the shared way you pursue what is real.",
           },
         ],
       },
