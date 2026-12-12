@@ -840,6 +840,15 @@ export const PILLARS = {
             role: "Cary Millsap & Jeff Holt",
             body: "Applicable far beyond databases to so many different areas of life — a true masterpiece on how to organize thinking around performance. It teaches you to optimize response time first, collect properly scoped diagnostic data, remember that you can never extract detail from an aggregate, and cure Compulsive Tuning Disorder: on an unlimited budget you could tune forever, yet ultimately the business gets to decide when you are done tuning.",
           },
+          {
+            slug: "gospel-of-thomas",
+            initials: "GT",
+            photo: "assets/books/gospel-of-thomas.jpg",
+            credit: null,
+            name: "The Gospel of Thomas (Nag Hammadi Discovery)",
+            role: "Nag Hammadi Codex II · ~340–350 CE (Discovered 1945)",
+            body: "Sealed inside a clay jar in the Egyptian desert near Nag Hammadi and preserved untouched for roughly 1,600 years (from the mid-4th century until its discovery in 1945, with original sayings tracing back to the 1st–2nd century), this text shows that there was not a \"lost in translation\" problem — so many of its phrases appear almost word-for-word in the Gospel of John. Experiencing that preserved continuity deepens the essence of Jesus for me as someone who was trying to point us toward a truth beyond words.",
+          },
         ],
       },
       {
