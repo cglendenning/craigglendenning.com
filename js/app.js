@@ -669,7 +669,7 @@ function renderSectionBody(section) {
               data-fallback-initials="${esc(item.initials || "IMG")}"
             />
           </div>
-          <figcaption class="feature-photo-caption">${esc(item.caption)}</figcaption>
+          <figcaption class="feature-photo-caption">${item.captionHtml || esc(item.caption)}</figcaption>
         </figure>
       `
         : "";
@@ -734,7 +734,7 @@ function renderSectionBody(section) {
               data-fallback-initials="${esc(initials)}"
             />
           </div>
-          <figcaption class="feature-photo-caption">${esc(photo.caption)}</figcaption>
+          <figcaption class="feature-photo-caption">${photo.captionHtml || esc(photo.caption)}</figcaption>
         </figure>
 
         <article class="essay-panel" style="margin-bottom: 0;">

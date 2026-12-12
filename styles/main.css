@@ -1100,6 +1100,33 @@ button {
   padding: 0 4px 4px;
 }
 
+.feature-photo-caption .caption-inline-link {
+  color: var(--accent-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border-strong);
+  transition: color 0.2s var(--ease-out), text-decoration-color 0.2s var(--ease-out);
+}
+
+.feature-photo-caption .caption-inline-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.inline-flag-icon {
+  display: inline-block;
+  width: 21px;
+  height: 11px;
+  vertical-align: -1px;
+  margin-left: 5px;
+  border-radius: 1.5px;
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.22);
+}
+
+html[data-theme="light"] .inline-flag-icon {
+  box-shadow: 0 0 0 0.5px rgba(15, 23, 42, 0.2);
+}
+
 .rig-specs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
