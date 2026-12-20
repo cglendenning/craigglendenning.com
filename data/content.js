@@ -14,6 +14,10 @@ export const AUTHORSHIP = {
     label: "Authored by Craig, in partnership with Gemini 4 Neon",
     type: "ai",
   },
+  aiClaude: {
+    label: "Authored by Craig, in partnership with Gemini 4 Neon and Claude Opus 5.5",
+    type: "ai",
+  },
   human: {
     label: "Human-Generated · Craig Glendenning",
     type: "human",
@@ -1541,7 +1545,7 @@ export const PILLARS = {
         id: "synonyms",
         title: "Synonyms",
         layout: "essay",
-        authoredBy: "ai",
+        authoredBy: "aiClaude",
         description:
           "Seven words across traditions, languages, and eras — each carrying its own origin and mental image, yet all pointing toward the exact same timeless truth.",
         essay: {
