@@ -864,6 +864,15 @@ export const PILLARS = {
             body: "MIT nuclear physicist Dr. Gerald Schroeder bridges modern cosmology, relativity, and ancient biblical commentary with unmatched rigor — showing how deep scientific inquiry and timeless scripture illuminate the exact same underlying reality.",
           },
           {
+            slug: "signature-in-the-cell",
+            initials: "SC",
+            photo: "assets/books/signature-in-the-cell.jpg",
+            credit: null,
+            name: "Signature in the Cell: DNA and the Evidence for Intelligent Design",
+            role: "Stephen C. Meyer",
+            body: "Cambridge-trained philosopher of science Stephen Meyer digs into the origin of the digital code at the heart of every living cell. DNA having functionally specified information is an important thing to be curious about, and deeply question the mechanism of how that might have evolved or emerged.",
+          },
+          {
             slug: "optimizing-oracle-performance",
             initials: "OP",
             photo: "assets/books/optimizing-oracle-performance.jpg",
