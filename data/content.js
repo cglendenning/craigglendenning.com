@@ -94,6 +94,20 @@ export const PILLARS = {
             body: "Mooji really introduced me to Christ consciousness — pointing past concepts and belief systems directly toward the quiet, unshakable awareness beneath everyday thought. His warmth, simplicity, and gentle self-inquiry opened a doorway to stillness and devotion that continues to anchor how I experience life.",
           },
           {
+            slug: "jesus",
+            initials: "J",
+            photo: "assets/mentors/jesus.jpg",
+            credit: {
+              license: "Public domain",
+              artist: "Unknown artist, 6th century (Saint Catherine's Monastery, Sinai)",
+              url: "https://commons.wikimedia.org/wiki/File:Spas_vsederzhitel_sinay.jpg",
+            },
+            tag: "Discipleship",
+            name: "Jesus",
+            role: "Teacher of Nazareth · The Way, the Truth, and the Life",
+            body: "\"What Would Jesus Do?\" is a fantastic reminder of how being a disciple of Jesus must translate to our behavior. It moves faith out of belief and doctrine and into the very next choice in front of me — how I speak, how I forgive, how I serve, and how I treat the person who can do nothing for me in return.",
+          },
+          {
             slug: "eckhart-tolle",
             initials: "ET",
             photo: "assets/mentors/eckhart-tolle.jpg",
