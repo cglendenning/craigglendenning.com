@@ -1991,6 +1991,16 @@ export const PILLARS = {
             body: "An awe-inspiring journey across relativity, time dilation, and the cosmos anchored by human love and perseverance — science and spirit colliding at full scale.",
           },
           {
+            slug: "doctor-strange",
+            initials: "DS",
+            photo: "assets/movies/doctor-strange.jpg",
+            photoPosition: "center 35%",
+            credit: null,
+            name: "Doctor Strange",
+            role: "2016 · Scott Derrickson",
+            body: "A brilliant, arrogant surgeon loses his hands and his certainty, then discovers that consciousness runs deeper than matter — anchored by the Ancient One's simplest lesson of all: it's not about you.",
+          },
+          {
             slug: "talladega-nights",
             initials: "TN",
             photo: "assets/movies/talladega-nights.jpg",
