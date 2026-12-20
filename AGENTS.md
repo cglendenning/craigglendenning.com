@@ -21,6 +21,7 @@ This document preserves architecture, content inventory, conventions, and deploy
 ## 3. Content Schema & Renderer Capabilities (`js/app.js` + `data/content.js`)
 - **Authorship Badges (`AUTHORSHIP`):**
   - `authoredBy: "ai"` renders `"Authored by Craig, in partnership with Gemini 4 Neon"`.
+  - `authoredBy: "aiClaude"` renders `"Authored by Craig, in partnership with Gemini 4 Neon and Claude Opus 5.5"` (used by Spirit → Synonyms).
   - `authoredBy: "human"` renders `"Human-Generated · Craig Glendenning"`.
   - Updating `AUTHORSHIP.ai.label` in `data/content.js` updates all AI-authored sections globally.
 - **Layouts:**
