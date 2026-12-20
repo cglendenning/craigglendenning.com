@@ -14,6 +14,10 @@ export const AUTHORSHIP = {
     label: "Authored by Craig, in partnership with Gemini 4 Neon",
     type: "ai",
   },
+  aiClaude: {
+    label: "Authored by Craig, in partnership with Gemini 4 Neon and Claude Opus 5.5",
+    type: "ai",
+  },
   human: {
     label: "Human-Generated · Craig Glendenning",
     type: "human",
@@ -102,6 +106,20 @@ export const PILLARS = {
             name: "Eckhart Tolle",
             role: "Author of The Power of Now",
             body: "Eckhart Tolle illuminated the difference between being lost in compulsive thinking and resting fully in the present moment. His teaching strips away unnecessary suffering and brings attention back to the quiet aliveness available right here, right now — turning ordinary moments into a practice of awareness.",
+          },
+          {
+            slug: "sri-sri-ravi-shankar",
+            initials: "SS",
+            photo: "assets/mentors/sri-sri-ravi-shankar.jpg",
+            credit: {
+              license: "CC0",
+              artist: "Alex Marculescu",
+              url: "https://commons.wikimedia.org/wiki/File:Sri_Sri_Ravi_Shankar_in_2026.jpg",
+            },
+            tag: "Breath & Being",
+            name: "Gurudev Sri Sri Ravi Shankar",
+            role: "Founder of the Art of Living & Creator of Sudarshan Kriya",
+            body: "Through the Art of Living, Gurudev gave me SKY — Sudarshan Kriya Yoga — and with it the direct experience that physiology shapes consciousness. Instead of trying to think my way out of a racing mind, his breathwork places me in a grounded biological context where the thought factory simply shuts off and awareness can become aware of itself. His joy, lightness, and service show what that inner quiet looks like when it is lived out in the world.",
           },
           {
             slug: "jordan-peterson",
@@ -1541,7 +1559,7 @@ export const PILLARS = {
         id: "synonyms",
         title: "Synonyms",
         layout: "essay",
-        authoredBy: "ai",
+        authoredBy: "aiClaude",
         description:
           "Seven words across traditions, languages, and eras — each carrying its own origin and mental image, yet all pointing toward the exact same timeless truth.",
         essay: {
@@ -1985,6 +2003,16 @@ export const PILLARS = {
             name: "Interstellar",
             role: "2014 · Christopher Nolan",
             body: "An awe-inspiring journey across relativity, time dilation, and the cosmos anchored by human love and perseverance — science and spirit colliding at full scale.",
+          },
+          {
+            slug: "doctor-strange",
+            initials: "DS",
+            photo: "assets/movies/doctor-strange.jpg",
+            photoPosition: "center 35%",
+            credit: null,
+            name: "Doctor Strange",
+            role: "2016 · Scott Derrickson",
+            body: "A brilliant, arrogant surgeon loses his hands and his certainty, then discovers that consciousness runs deeper than matter — anchored by the Ancient One's simplest lesson of all: it's not about you.",
           },
           {
             slug: "talladega-nights",
