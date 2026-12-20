@@ -200,6 +200,24 @@ function renderProfileCards(list, isCover = false) {
   `;
 }
 
+function renderFocusQuestions(questions) {
+  if (!questions?.length) return "";
+  return `
+    <div class="focus-questions-list">
+      ${questions
+        .map(
+          (q) => `
+        <div class="focus-question-item">
+          <h4 class="focus-question-prompt">${esc(q.question)}</h4>
+          <p class="focus-question-commentary">${esc(q.commentary)}</p>
+        </div>
+      `
+        )
+        .join("")}
+    </div>
+  `;
+}
+
 function renderSectionBody(section) {
   if (section.layout === "books") {
     return renderProfileCards(section.items, true);
@@ -319,22 +337,7 @@ function renderSectionBody(section) {
             `
               : "";
 
-            const questionsHtml = row.questions?.length
-              ? `
-              <div class="focus-questions-list">
-                ${row.questions
-                  .map(
-                    (q) => `
-                  <div class="focus-question-item">
-                    <h4 class="focus-question-prompt">${esc(q.question)}</h4>
-                    <p class="focus-question-commentary">${esc(q.commentary)}</p>
-                  </div>
-                `
-                  )
-                  .join("")}
-              </div>
-            `
-              : "";
+            const questionsHtml = renderFocusQuestions(row.questions);
 
             const textPanel = `
               <article class="essay-panel">
@@ -563,6 +566,7 @@ function renderSectionBody(section) {
               ${imgHtml}
               ${lHtml}
               ${cHtml}
+              ${renderFocusQuestions(panel.questions)}
             </article>
           `;
         })

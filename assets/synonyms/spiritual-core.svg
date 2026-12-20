@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2000" height="2000" viewBox="0 0 2000 2000">
+  <title>The Molten Core Beneath Every Tradition</title>
+  <desc>A cross-section like the earth: a molten core of pure spirit at the center, wrapped in six layers of human construction (language, myth, ritual, doctrine, institutions, and culture), with thirty-two religions and spiritual practices on the outer surface, each drilling down to the same core.</desc>
+  <style>
+    text { font-family: 'Space Grotesk', 'Avenir Next', 'Segoe UI', 'Helvetica Neue', Roboto, Arial, sans-serif; }
+    .layer { font-size: 19px; font-weight: 700; letter-spacing: 2.5px; text-anchor: middle; fill: #ffeedd; fill-opacity: 0.94; }
+    .syn { font-size: 17px; font-style: italic; font-weight: 600; letter-spacing: 0.6px; text-anchor: middle; fill: #fff6dc; }
+    .halo { fill: none; fill-opacity: 1; stroke-width: 9px; stroke-linejoin: round; }
+    .trad { font-size: 24px; font-weight: 600; fill: #e9f0fa; }
+    .r { text-anchor: start; }
+    .l { text-anchor: end; }
+    .legend-head { font-size: 24px; font-weight: 800; letter-spacing: 5px; }
+    .legend-body { font-size: 21px; font-weight: 500; fill: #a9b7cb; }
+  </style>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="72%">
+      <stop offset="0" stop-color="#141c2e"/>
+      <stop offset="1" stop-color="#04060b"/>
+    </radialGradient>
+    <radialGradient id="aura" gradientUnits="userSpaceOnUse" cx="1000" cy="1000" r="592">
+      <stop offset="0.882" stop-color="#7f9cc6" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#7f9cc6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="layer0" gradientUnits="userSpaceOnUse" cx="1000" cy="1000" r="240">
+      <stop offset="0.625" stop-color="#f06a1f"/>
+      <stop offset="1" stop-color="#c4441a"/>
+    </radialGradient>
+    <radialGradient id="layer1" gradientUnits="userSpaceOnUse" cx="1000" cy="1000" r="295">
+      <stop offset="0.814" stop-color="#b0381c"/>
+      <stop offset="1" stop-color="#8c2d18"/>
+    </radialGradient>
+    <radialGradient id="layer2" gradientUnits="userSpaceOnUse" cx="1000" cy="1000" r="350">
+      <stop offset="0.843" stop-color="#7c3420"/>
+      <stop offset="1" stop-color="#63291b"/>
+    </radialGradient>
+    <radialGradient id="layer3" gradientUnits="userSpaceOnUse" cx="1000" cy="1000" r="405">
+      <stop offset="0.864" stop-color="#5b3a2c"/>
+      <stop offset="1" stop-color="#4a3026"/>
+    </radialGradient>
+    <radialGradient id="layer4" gradientUnits="userSpaceOnUse" cx="1000" cy="1000" r="460">
+      <stop offset="0.880" stop-color="#48403a"/>
+      <stop offset="1" stop-color="#3c3531"/>
+    </radialGradient>
+    <radialGradient id="layer5" gradientUnits="userSpaceOnUse" cx="1000" cy="1000" r="522">
+      <stop offset="0.881" stop-color="#3b3f47"/>
+      <stop offset="1" stop-color="#2e3239"/>
+    </radialGradient>
+    <radialGradient id="heat" gradientUnits="userSpaceOnUse" cx="1000" cy="1000" r="330">
+      <stop offset="0.455" stop-color="#ffbe5c" stop-opacity="0.7"/>
+      <stop offset="0.576" stop-color="#ff8a2a" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core" gradientUnits="userSpaceOnUse" cx="1000" cy="1000" r="150">
+      <stop offset="0" stop-color="#fffef4"/>
+      <stop offset="0.32" stop-color="#fff1a6"/>
+      <stop offset="0.62" stop-color="#ffc24a"/>
+      <stop offset="0.86" stop-color="#ff8a24"/>
+      <stop offset="1" stop-color="#f05a1a"/>
+    </radialGradient>
+    <radialGradient id="spark">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.4" stop-color="#fff0b0" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#ffb040" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shaftGrad" gradientUnits="userSpaceOnUse" x1="1000" y1="476" x2="1000" y2="822">
+      <stop offset="0" stop-color="#b9c8dc"/>
+      <stop offset="0.55" stop-color="#e8c98a"/>
+      <stop offset="1" stop-color="#ffd66e"/>
+    </linearGradient>
+    <filter id="rock" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="11"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 -0.42"/>
+    </filter>
+    <filter id="molten" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="4"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.45  0 0 0 0 0.05  1.2 0 0 0 -0.55"/>
+    </filter>
+    <clipPath id="crustClip"><circle cx="1000" cy="1000" r="522"/></clipPath>
+    <clipPath id="coreClip"><circle cx="1000" cy="1000" r="150"/></clipPath>
+
+    <!-- Top-half label arcs (glyphs rise outward); the language layer's label sits
+         in its outer half so it clears the drill bits at the core surface -->
+    <path id="top0" d="M 792 1000 A 208 208 0 0 1 1208 1000"/>
+    <path id="top1" d="M 739 1000 A 261 261 0 0 1 1261 1000"/>
+    <path id="top2" d="M 684 1000 A 316 316 0 0 1 1316 1000"/>
+    <path id="top3" d="M 629 1000 A 371 371 0 0 1 1371 1000"/>
+    <path id="top4" d="M 574 1000 A 426 426 0 0 1 1426 1000"/>
+    <path id="top5" d="M 516 1000 A 484 484 0 0 1 1484 1000"/>
+    <!-- Bottom-half arc in the language layer (glyphs rise inward) -->
+    <path id="synArc" d="M 786 1000 A 214 214 0 0 0 1214 1000"/>
+
+    <!-- One drill, drawn pointing straight up from the core; each use rotates it into place -->
+    <g id="shaft">
+      <line x1="1000" y1="478" x2="1000" y2="844" stroke="#000000" stroke-opacity="0.5" stroke-width="11"/>
+      <line x1="1000" y1="476" x2="1000" y2="822" stroke="url(#shaftGrad)" stroke-width="3.5"/>
+    </g>
+    <g id="tool">
+      <polygon points="993,820 1007,820 1000,848" fill="#fff0bd" stroke="#ff9a3a" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="1000" cy="850" r="13" fill="url(#spark)"/>
+      <polygon points="986,476 1000,442 1014,476" fill="#1a2232" stroke="#cbd8ea" stroke-width="2.4" stroke-linejoin="round"/>
+      <line x1="991.3" y1="463" x2="1008.7" y2="463" stroke="#cbd8ea" stroke-width="2"/>
+      <circle cx="1000" cy="442" r="4" fill="#ffd66e"/>
+    </g>
+  </defs>
+
+  <!-- Background and surface aura -->
+  <rect width="2000" height="2000" fill="url(#bg)"/>
+  <circle cx="1000" cy="1000" r="592" fill="url(#aura)"/>
+
+  <!-- Crust: six layers of human construction, outermost first -->
+  <circle cx="1000" cy="1000" r="522" fill="url(#layer5)"/>
+  <circle cx="1000" cy="1000" r="460" fill="url(#layer4)"/>
+  <circle cx="1000" cy="1000" r="405" fill="url(#layer3)"/>
+  <circle cx="1000" cy="1000" r="350" fill="url(#layer2)"/>
+  <circle cx="1000" cy="1000" r="295" fill="url(#layer1)"/>
+  <circle cx="1000" cy="1000" r="240" fill="url(#layer0)"/>
+  <rect x="478" y="478" width="1044" height="1044" filter="url(#rock)" clip-path="url(#crustClip)" opacity="0.4"/>
+  <g fill="none" stroke="#000000" stroke-opacity="0.5" stroke-width="2.5">
+    <circle cx="1000" cy="1000" r="240"/>
+    <circle cx="1000" cy="1000" r="295"/>
+    <circle cx="1000" cy="1000" r="350"/>
+    <circle cx="1000" cy="1000" r="405"/>
+    <circle cx="1000" cy="1000" r="460"/>
+  </g>
+  <g fill="none" stroke="#ffd9b0" stroke-opacity="0.1" stroke-width="1.5">
+    <circle cx="1000" cy="1000" r="237.5"/>
+    <circle cx="1000" cy="1000" r="292.5"/>
+    <circle cx="1000" cy="1000" r="347.5"/>
+    <circle cx="1000" cy="1000" r="402.5"/>
+    <circle cx="1000" cy="1000" r="457.5"/>
+  </g>
+  <circle cx="1000" cy="1000" r="522" fill="none" stroke="#9fb6d6" stroke-opacity="0.55" stroke-width="3"/>
+
+  <!-- Heat radiating out of the core -->
+  <circle cx="1000" cy="1000" r="330" fill="url(#heat)"/>
+
+  <!-- Bore holes and drill shafts -->
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(5.625 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(16.875 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(28.125 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(39.375 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(50.625 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(61.875 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(73.125 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(84.375 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(95.625 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(106.875 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(118.125 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(129.375 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(140.625 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(151.875 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(163.125 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(174.375 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(185.625 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(196.875 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(208.125 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(219.375 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(230.625 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(241.875 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(253.125 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(264.375 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(275.625 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(286.875 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(298.125 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(309.375 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(320.625 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(331.875 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(343.125 1000 1000)"/>
+  <use href="#shaft" xlink:href="#shaft" transform="rotate(354.375 1000 1000)"/>
+
+  <!-- Layer labels, haloed so the shafts do not break the lettering -->
+  <text class="layer halo" stroke="#d85520"><textPath href="#top0" xlink:href="#top0" startOffset="50%">LANGUAGE · NAMES · SYMBOLS</textPath></text>
+  <text class="layer"><textPath href="#top0" xlink:href="#top0" startOffset="50%">LANGUAGE · NAMES · SYMBOLS</textPath></text>
+  <text class="layer halo" stroke="#9e331a"><textPath href="#top1" xlink:href="#top1" startOffset="50%">MYTH · STORY · SCRIPTURE</textPath></text>
+  <text class="layer"><textPath href="#top1" xlink:href="#top1" startOffset="50%">MYTH · STORY · SCRIPTURE</textPath></text>
+  <text class="layer halo" stroke="#702f1d"><textPath href="#top2" xlink:href="#top2" startOffset="50%">RITUAL · CEREMONY · CUSTOM</textPath></text>
+  <text class="layer"><textPath href="#top2" xlink:href="#top2" startOffset="50%">RITUAL · CEREMONY · CUSTOM</textPath></text>
+  <text class="layer halo" stroke="#533529"><textPath href="#top3" xlink:href="#top3" startOffset="50%">DOCTRINE · DOGMA · CREED</textPath></text>
+  <text class="layer"><textPath href="#top3" xlink:href="#top3" startOffset="50%">DOCTRINE · DOGMA · CREED</textPath></text>
+  <text class="layer halo" stroke="#423b36"><textPath href="#top4" xlink:href="#top4" startOffset="50%">INSTITUTIONS · HIERARCHY · AUTHORITY</textPath></text>
+  <text class="layer"><textPath href="#top4" xlink:href="#top4" startOffset="50%">INSTITUTIONS · HIERARCHY · AUTHORITY</textPath></text>
+  <text class="layer halo" stroke="#353940"><textPath href="#top5" xlink:href="#top5" startOffset="50%">CULTURE · ETHNICITY · HISTORY · POLITICS</textPath></text>
+  <text class="layer"><textPath href="#top5" xlink:href="#top5" startOffset="50%">CULTURE · ETHNICITY · HISTORY · POLITICS</textPath></text>
+  <text class="syn halo" stroke="#d85520" style="stroke-width: 8px"><textPath href="#synArc" xlink:href="#synArc" startOffset="50%">Spirit · Soul · Awareness · God · Christ · Yahweh · The Now</textPath></text>
+  <text class="syn"><textPath href="#synArc" xlink:href="#synArc" startOffset="50%">Spirit · Soul · Awareness · God · Christ · Yahweh · The Now</textPath></text>
+
+  <!-- Molten core -->
+  <circle cx="1000" cy="1000" r="150" fill="url(#core)"/>
+  <rect x="850" y="850" width="300" height="300" filter="url(#molten)" clip-path="url(#coreClip)" opacity="0.32"/>
+  <circle cx="1000" cy="1000" r="150" fill="none" stroke="#fff3c4" stroke-opacity="0.85" stroke-width="2.5"/>
+  <text x="1000" y="996" text-anchor="middle" style="font-size: 30px; font-weight: 800; letter-spacing: 5px; fill: #6a1c02">PURE SPIRIT</text>
+  <text x="1000" y="1030" text-anchor="middle" style="font-size: 16.5px; font-style: italic; font-weight: 600; fill: #8a2c06">the way · the truth · the life</text>
+
+  <!-- Drill bits, rigs, and the traditions on the outer surface -->
+  <g transform="rotate(5.625 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad r" x="1000" y="424" dy="0.35em" transform="rotate(-90 1000 424)">Judaism</text></g>
+  <g transform="rotate(16.875 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad r" x="1000" y="424" dy="0.35em" transform="rotate(-90 1000 424)">Kabbalah</text></g>
+  <g transform="rotate(28.125 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad r" x="1000" y="424" dy="0.35em" transform="rotate(-90 1000 424)">Christianity</text></g>
+  <g transform="rotate(39.375 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad r" x="1000" y="424" dy="0.35em" transform="rotate(-90 1000 424)">Christian Mysticism</text></g>
+  <g transform="rotate(50.625 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad r" x="1000" y="424" dy="0.35em" transform="rotate(-90 1000 424)">Eastern Orthodoxy</text></g>
+  <g transform="rotate(61.875 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad r" x="1000" y="424" dy="0.35em" transform="rotate(-90 1000 424)">Quakerism</text></g>
+  <g transform="rotate(73.125 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad r" x="1000" y="424" dy="0.35em" transform="rotate(-90 1000 424)">Gnosticism</text></g>
+  <g transform="rotate(84.375 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad r" x="1000" y="424" dy="0.35em" transform="rotate(-90 1000 424)">Islam</text></g>
+  <g transform="rotate(95.625 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad r" x="1000" y="424" dy="0.35em" transform="rotate(-90 1000 424)">Sufism</text></g>
+  <g transform="rotate(106.875 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad r" x="1000" y="424" dy="0.35em" transform="rotate(-90 1000 424)">Bahá'í Faith</text></g>
+  <g transform="rotate(118.125 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad r" x="1000" y="424" dy="0.35em" transform="rotate(-90 1000 424)">Zoroastrianism</text></g>
+  <g transform="rotate(129.375 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad r" x="1000" y="424" dy="0.35em" transform="rotate(-90 1000 424)">Hinduism</text></g>
+  <g transform="rotate(140.625 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad r" x="1000" y="424" dy="0.35em" transform="rotate(-90 1000 424)">Advaita Vedanta</text></g>
+  <g transform="rotate(151.875 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad r" x="1000" y="424" dy="0.35em" transform="rotate(-90 1000 424)">Yoga</text></g>
+  <g transform="rotate(163.125 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad r" x="1000" y="424" dy="0.35em" transform="rotate(-90 1000 424)">SKY Breath Meditation</text></g>
+  <g transform="rotate(174.375 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad r" x="1000" y="424" dy="0.35em" transform="rotate(-90 1000 424)">Jainism</text></g>
+  <g transform="rotate(185.625 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad l" x="1000" y="424" dy="0.35em" transform="rotate(90 1000 424)">Sikhism</text></g>
+  <g transform="rotate(196.875 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad l" x="1000" y="424" dy="0.35em" transform="rotate(90 1000 424)">Buddhism</text></g>
+  <g transform="rotate(208.125 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad l" x="1000" y="424" dy="0.35em" transform="rotate(90 1000 424)">Vipassana</text></g>
+  <g transform="rotate(219.375 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad l" x="1000" y="424" dy="0.35em" transform="rotate(90 1000 424)">Zen</text></g>
+  <g transform="rotate(230.625 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad l" x="1000" y="424" dy="0.35em" transform="rotate(90 1000 424)">Tibetan Buddhism</text></g>
+  <g transform="rotate(241.875 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad l" x="1000" y="424" dy="0.35em" transform="rotate(90 1000 424)">Taoism</text></g>
+  <g transform="rotate(253.125 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad l" x="1000" y="424" dy="0.35em" transform="rotate(90 1000 424)">Confucianism</text></g>
+  <g transform="rotate(264.375 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad l" x="1000" y="424" dy="0.35em" transform="rotate(90 1000 424)">Shinto</text></g>
+  <g transform="rotate(275.625 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad l" x="1000" y="424" dy="0.35em" transform="rotate(90 1000 424)">Shamanism</text></g>
+  <g transform="rotate(286.875 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad l" x="1000" y="424" dy="0.35em" transform="rotate(90 1000 424)">Aboriginal Dreaming</text></g>
+  <g transform="rotate(298.125 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad l" x="1000" y="424" dy="0.35em" transform="rotate(90 1000 424)">Yoruba Ifá</text></g>
+  <g transform="rotate(309.375 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad l" x="1000" y="424" dy="0.35em" transform="rotate(90 1000 424)">Native American Spirituality</text></g>
+  <g transform="rotate(320.625 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad l" x="1000" y="424" dy="0.35em" transform="rotate(90 1000 424)">Stoicism</text></g>
+  <g transform="rotate(331.875 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad l" x="1000" y="424" dy="0.35em" transform="rotate(90 1000 424)">Neoplatonism</text></g>
+  <g transform="rotate(343.125 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad l" x="1000" y="424" dy="0.35em" transform="rotate(90 1000 424)">Hermeticism</text></g>
+  <g transform="rotate(354.375 1000 1000)"><use href="#tool" xlink:href="#tool"/><text class="trad l" x="1000" y="424" dy="0.35em" transform="rotate(90 1000 424)">Transcendentalism</text></g>
+
+  <!-- Corner legend -->
+  <text class="legend-head" x="70" y="92" style="fill: #9fb6d6">THE SURFACE</text>
+  <text class="legend-body" x="70" y="128">Religions and spiritual practices,</text>
+  <text class="legend-body" x="70" y="158">each drilling from its own rig</text>
+
+  <text class="legend-head" x="1930" y="92" text-anchor="end" style="fill: #d9b38c">THE CRUST</text>
+  <text class="legend-body" x="1930" y="128" text-anchor="end">Human-built layers of</text>
+  <text class="legend-body" x="1930" y="158" text-anchor="end">culture and construction</text>
+
+  <text class="legend-head" x="70" y="1872" style="fill: #ffc24a">THE CORE</text>
+  <text class="legend-body" x="70" y="1908">Pure spirit: the one truth</text>
+  <text class="legend-body" x="70" y="1938">every name points to</text>
+
+  <text class="legend-head" x="1930" y="1872" text-anchor="end" style="fill: #ffd66e">THE DRILLS</text>
+  <text class="legend-body" x="1930" y="1908" text-anchor="end">Every tradition boring</text>
+  <text class="legend-body" x="1930" y="1938" text-anchor="end">toward the same center</text>
+</svg>

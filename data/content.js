@@ -1681,6 +1681,63 @@ export const PILLARS = {
             callout:
               "Spirit · Soul · Awareness · God · Christ · Yahweh · The Now — different origins, different images, one shared truth.",
           },
+          {
+            headline: "The Molten Core Beneath Every Tradition",
+            paragraphs: [
+              "Picture the earth cut open. At the very center is a molten core: the living heat that everything else rests on. That core is what every name above is pointing at. It is the one spiritual truth beneath Spirit, Soul, Awareness, God, Christ, Yahweh, and The Now.",
+              "Wrapped around that core, human beings have laid down layer after layer of crust: the language and names we give it, the myths and scriptures we tell about it, the rituals and customs we practice, the doctrines and creeds we argue over, the institutions and hierarchies that guard it, and finally the culture, ethnicity, history, and politics that harden over all of it. None of those layers are the core. They are human constructions built on top of it — some genuinely helpful, some thick enough to bury it.",
+              "On the outer surface sit the world's religions and spiritual practices: Judaism, Christianity, Islam, Hinduism, Buddhism, Taoism, Sufism, Zen, indigenous traditions, contemplative and philosophical paths, and many more. Each one sets up its rig in a different spot, with different tools and a different vocabulary. And each one is drilling down toward the exact same core.",
+            ],
+            image: {
+              path: "assets/synonyms/spiritual-core.svg",
+              initials: "SC",
+              caption:
+                "A molten core of pure spirit, wrapped in human-built layers of language, myth, ritual, doctrine, institutions, and culture — with 32 religions and spiritual practices on the outer surface, each drilling toward the same center. Click to enlarge.",
+            },
+          },
+          {
+            headline: "\"I Am the Way, the Truth, and the Life\"",
+            paragraphs: [
+              "When Jesus said, \"I am the way, the truth, and the life\" (John 14:6), he was speaking from pure spirit. He was not speaking from the outer ring of this image — not as one rig on the surface, defending its position against the others. He was speaking from his spirit center: from the molten core itself.",
+              "Listen to the words he chose. \"I am\" is the very name revealed at Sinai — Ehyeh Asher Ehyeh, \"I AM THAT I AM\" — and the same voice said, \"Before Abraham was, I am\" (John 8:58). The \"I am\" in those lines is not a personality, a tribe, or an institution. It is the core speaking about itself. The truth, the way, and the life are what the core is.",
+              "And that is what it means: if the truth, the way, and the life live at the core rather than on the surface, they do not belong to any single rig. Every tradition that drills deep enough reaches the same core, so other religious practices also have access to that same truth, that same way, and that same life. The surface is where the names differ. The core is where they meet.",
+            ],
+            callout:
+              "The truth, the way, and the life are not the property of any one tradition on the surface — they are the core every tradition is drilling toward.",
+          },
+          {
+            headline: "Focusing Questions",
+            paragraphs: [
+              "Questions to bring to your own practice, whatever it happens to be called on the surface.",
+            ],
+            questions: [
+              {
+                question: "1. \"Am I speaking from the surface, or from the core?\"",
+                commentary:
+                  "Before defending a belief, notice where the words are coming from. If they are protecting a tradition, a vocabulary, or a side, you are standing on the outer ring. Words from the core do not need to win the argument — they recognize themselves in the other person.",
+              },
+              {
+                question: "2. \"Which layer of crust am I mistaking for the core?\"",
+                commentary:
+                  "Language, ritual, doctrine, institutions, and culture can all be genuinely useful. The trouble starts when one of them gets treated as the truth itself instead of a layer laid over it. Naming the layer you are attached to loosens its grip.",
+              },
+              {
+                question: "3. \"Am I actually drilling, or just standing on my rig?\"",
+                commentary:
+                  "Belonging to a tradition is not the same as using it. Prayer, meditation, breathwork, stillness, and service are the drill bits; identity, affiliation, and argument are just the derrick on the surface. Ask whether your practice is actually taking you deeper this week.",
+              },
+              {
+                question: "4. \"What would have to be true for someone on the other side of the ring to reach the same core?\"",
+                commentary:
+                  "This is the \"What would have to be true…?\" question pointed at faith. If the truth, the way, and the life live at the core, then a Sufi, a Zen monk, or a Lakota elder drilling sincerely from the far side of the circle is reaching the same place you are — and you can learn from how they drill.",
+              },
+              {
+                question: "5. \"What does the core feel like when I reach it?\"",
+                commentary:
+                  "Every tradition describes it in its own vocabulary, but the reports converge: stillness, presence, love, and the dissolving of separation. Use that as your compass. If a practice moves you toward that, it is drilling in the right direction, whatever it is called on the surface.",
+              },
+            ],
+          },
         ],
         items: [],
       },
