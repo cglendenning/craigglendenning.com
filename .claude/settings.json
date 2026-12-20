@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter analyze *)",
+      "Bash(ffprobe *)",
+      "Bash(gcloud storage ls *)",
+      "Bash(gcloud run services describe *)",
+      "Bash(gh run watch *)",
+      "Bash(xcrun simctl list *)",
+      "Bash(xcrun simctl get_app_container *)",
+      "Bash(unzip -l *)",
+      "Bash(shasum *)",
+      "Bash(gcloud projects list *)",
+      "Bash(gcloud auth list *)",
+      "Bash(plutil -lint *)",
+      "Bash(unzip -p *)",
+      "Bash(gcloud services list *)",
+      "Bash(defaults read *)",
+      "Bash(sw_vers *)",
+      "Bash(xcode-select -p)"
+    ]
+  }
+}
