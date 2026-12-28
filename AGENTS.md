@@ -15,6 +15,7 @@ This document preserves architecture, content inventory, conventions, and deploy
 - `js/app.js` — Hash router, theme toggle, pillar/section renderers (`mentors`, `books`, `accordion`, `profile`, `essay`), lightbox photo viewer, interactive sub-accordions, inline pencil sketches, and Focusing Questions list rendering.
 - `styles/main.css` — Design system, obsidian/light themes, mentor/book/movie cards, portfolio repo grid, inline sketches, and `.focus-questions-list` styling.
 - `assets/` — All local images and PDFs (`assets/craig.jpg`, `assets/books/`, `assets/mentors/`, `assets/movies/`, plus feature photos, sketches, and PDFs).
+- `cliff-roller/privacy.html` — Privacy policy of the game Cliff Roller. Both app stores link to it, so keep its address.
 - `firebase.json` & `.firebaserc` — Firebase Hosting config (`public: "."`, project `craigglendenning-com`).
 - `package.json` — Scripts: `dev` (`python3 -m http.server 8000`) and `deploy` (`firebase deploy --only hosting`).
 
